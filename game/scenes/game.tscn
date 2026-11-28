@@ -2,14 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://casgcs7q8ujxx" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://0gsf7nw0dqri" path="res://scenes/map.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://c8j7ta2jcrhi0" path="res://scenes/camera.tscn" id="3_lnu2h"]
 
 [node name="Game" type="Node2D" unique_id=2046578871]
 
 [node name="Player" parent="." unique_id=30217294 instance=ExtResource("1_uwrxv")]
 z_index = 1
-position = Vector2(34, -13)
-
-[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=997261454]
-position = Vector2(-34, 13)
 
 [node name="Map" parent="." unique_id=791129302 instance=ExtResource("2_yqjtg")]
+
+[node name="Camera" parent="." unique_id=1232356196 node_paths=PackedStringArray("target") instance=ExtResource("3_lnu2h")]
+zoom = Vector2(2, 2)
+target = NodePath("../Player")
+look_ahead = 100.0

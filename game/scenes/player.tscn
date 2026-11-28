@@ -35,11 +35,8 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_q5p1p"]
 radius = 6.0
 
-[node name="Player" type="CharacterBody2D" unique_id=30217294 node_paths=PackedStringArray("camera")]
+[node name="Player" type="CharacterBody2D" unique_id=30217294]
 script = ExtResource("1_g2els")
-speed = 50.0
-cameraOffsetSpeed = 500.0
-camera = NodePath("Camera2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=883688239]
 sprite_frames = SubResource("SpriteFrames_q5p1p")
@@ -47,8 +44,3 @@ sprite_frames = SubResource("SpriteFrames_q5p1p")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1597713356]
 position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_q5p1p")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1674870399]
-zoom = Vector2(5, 5)
-editor_draw_limits = true
-editor_draw_drag_margin = true

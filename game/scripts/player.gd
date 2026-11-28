@@ -3,26 +3,49 @@ extends CharacterBody2D
 
 enum Transport {SCOOTER, BIKE}
 
-@export_range(0, 500) var speed: float
-@export_range(0, 500) var cameraOffsetSpeed: float
+@export_range(0, 500) var max_speed: float = 200
+@export_range(0, 5000) var acceleration_strength: float = 500
+@export_range(0, 5000) var deceleration_strength: float = 300
+@export_range(0, 5000) var break_strength: float = 1000
+@export_range(0, 500) var maniability: float = 500
+
 @export var transport: Transport
-@export var camera: Camera2D
+
+var speed: float
+var direction: Vector2 = Vector2(1, 0)
 
 func set_transport(transport: Transport) -> void:
 	transport = transport
 
-func calculate_direction(tMean: Transport) -> Vector2:
-	var direction
-	match tMean:
-		Transport.SCOOTER:
-			return Input.get_vector("scooter_left", "scooter_right", "scooter_up", "scooter_down").normalized()
-		Transport.BIKE:
-			return Vector2(0, 0)
-	return Vector2(0,0)
+#func calculate_direction(tMean: Transport) -> Vector2:
+	#var direction
+	#match tMean:
+		#Transport.SCOOTER:
+			#return Input.get_vector("scooter_left", "scooter_right", "scooter_up", "scooter_down").normalized()
+		#Transport.BIKE:
+			#return Vector2(0, 0)
+	#return Vector2(0,0)
 
 func _physics_process(delta: float) -> void:
-	var direction := calculate_direction(transport)
+	var tangential_input: float = Input.get_axis("scooter_down", "scooter_up")
+	var normal_input: float = Input.get_axis("scooter_left", "scooter_right")
+	
+	var tangential_acceleration: float
+	if tangential_input > 0.0:
+		tangential_acceleration = acceleration_strength
+	elif tangential_input < 0.0:
+		tangential_acceleration = -break_strength
+	else:
+		tangential_acceleration = -deceleration_strength
+	
+	var normal_acceleration = maniability * normal_input / (100 + speed/25)
+	
+	speed += tangential_acceleration * delta
+	speed = clampf(speed, 0, max_speed)
+	
+	direction = direction.rotated(normal_acceleration * delta)
+	
 	velocity = speed * direction
+	rotation = direction.angle()
+	
 	move_and_slide()
-	position += velocity * delta
-	camera.offset = direction * cameraOffsetSpeed * delta
