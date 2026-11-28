@@ -46,6 +46,6 @@ func _physics_process(delta: float) -> void:
 	direction = direction.rotated(normal_acceleration * delta)
 	
 	velocity = speed * direction
-	rotation = direction.angle() + PI
+	rotation = direction.angle() 
 	
 	move_and_slide()
