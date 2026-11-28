@@ -1,8 +1,6 @@
 class_name Player
 extends CharacterBody2D
 
-enum Transport {SCOOTER, BIKE}
-
 @export_range(0, 5000) var max_speed: float = 300
 @export_range(0, 5000) var acceleration_strength: float = 200
 @export_range(0, 5000) var deceleration_strength: float = 800
@@ -11,14 +9,14 @@ enum Transport {SCOOTER, BIKE}
 @export_range(0, 5000) var maniability_debuf: float = 100
 @export_range(0, 500) var maniability: float = 300
 
-@export var transport: Transport
+@export var transport: Globals.Transport
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 
 var speed: float
 var direction: Vector2 = Vector2(1, 0)
 
-func set_transport(transport: Transport) -> void:
+func set_transport(transport: Globals.Transport) -> void:
 	transport = transport
 
 #func calculate_direction(tMean: Transport) -> Vector2:
