@@ -55,16 +55,16 @@ func _physics_process(delta: float) -> void:
 	velocity = speed * direction
 	var angle = direction.angle()
 	
-	if angle<-PI/4 and angle>(-3*PI/4):
+	if angle<-PI/3 and angle>(-2*PI/3):
 		rotation = angle+(PI/2)
 		changeAnimation('Up')
-	if angle<(-3*PI/4) or angle>(3*PI/4):
+	if angle<(-2*PI/3) or angle>(2*PI/3):
 		rotation = angle + PI
 		changeAnimation('Left')
-	if angle<(3*PI/4) and angle>(PI/4):
+	if angle<(2*PI/3) and angle>(PI/3):
 		rotation = angle-(PI/2)
 		changeAnimation('Down')
-	if angle>(-PI/4) and angle<(PI/4):
+	if angle>(-PI/3) and angle<(PI/3):
 		rotation = angle
 		changeAnimation('Right')
 	
