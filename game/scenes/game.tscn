@@ -9,7 +9,7 @@
 [node name="Player" parent="." unique_id=30217294 instance=ExtResource("1_uwrxv")]
 z_index = 1
 
-[node name="Map" parent="." unique_id=791129302 instance=ExtResource("2_yqjtg")]
+[node name="Map2" parent="." unique_id=791129302 instance=ExtResource("2_yqjtg")]
 
 [node name="Camera" parent="." unique_id=1232356196 node_paths=PackedStringArray("target") instance=ExtResource("3_lnu2h")]
 zoom = Vector2(2, 2)
