@@ -3,11 +3,13 @@ extends CharacterBody2D
 
 enum Transport {SCOOTER, BIKE}
 
-@export_range(0, 5000) var max_speed: float = 500
+@export_range(0, 5000) var max_speed: float = 300
 @export_range(0, 5000) var acceleration_strength: float = 200
 @export_range(0, 5000) var deceleration_strength: float = 800
 @export_range(0, 5000) var break_strength: float = 1000
-@export_range(0, 500) var maniability: float = 400
+@export_range(0, 5000) var speed_maniability_decay: float = 10
+@export_range(0, 5000) var maniability_debuf: float = 100
+@export_range(0, 500) var maniability: float = 300
 
 @export var transport: Transport
 
@@ -38,7 +40,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		tangential_acceleration = -deceleration_strength
 	
-	var normal_acceleration = maniability * normal_input / (100 + speed/15)
+	var normal_acceleration = maniability * normal_input / (maniability_debuf + speed/speed_maniability_decay)
 	
 	speed += tangential_acceleration * delta
 	speed = clampf(speed, 0, max_speed)
@@ -46,6 +48,6 @@ func _physics_process(delta: float) -> void:
 	direction = direction.rotated(normal_acceleration * delta)
 	
 	velocity = speed * direction
-	rotation = direction.angle() 
+	rotation = direction.angle()
 	
 	move_and_slide()
