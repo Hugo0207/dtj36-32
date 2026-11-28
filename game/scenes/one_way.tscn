@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bmf7s0nmkrhkp"]
+
+[ext_resource type="Script" uid="uid://evley8dgsfsn" path="res://scripts/one_way.gd" id="1_oikbb"]
+
+[node name="OneWay" type="Area2D" unique_id=1464440946]
+script = ExtResource("1_oikbb")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
