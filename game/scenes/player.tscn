@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://casgcs7q8ujxx"]
+
+[ext_resource type="Texture2D" uid="uid://dp5q3b4hwyty8" path="res://assets/kenney_RPGurbanPack/Tilemap/tilemap_packed.png" id="1_3vyb7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(384, 272, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q5p1p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2els")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q5p1p"]
+radius = 6.0
+
+[node name="Player" type="CharacterBody2D" unique_id=30217294]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=883688239]
+sprite_frames = SubResource("SpriteFrames_q5p1p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1597713356]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_q5p1p")
