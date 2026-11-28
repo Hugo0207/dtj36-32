@@ -9,7 +9,7 @@
 z_index = 1
 position = Vector2(34, -13)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=997261454]
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=997261454]
 position = Vector2(-34, 13)
 
 [node name="Map" parent="." unique_id=791129302 instance=ExtResource("2_yqjtg")]
