@@ -1,3 +1,60 @@
 [gd_scene format=3 uid="uid://jmb3igjrvebn"]
 
+[ext_resource type="Texture2D" uid="uid://ruqrgjn4rtbn" path="res://assets/Homemade/Arrow.png" id="1_umosx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23jat"]
+atlas = ExtResource("1_umosx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8ifc"]
+atlas = ExtResource("1_umosx")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ckq1"]
+atlas = ExtResource("1_umosx")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmv1p"]
+atlas = ExtResource("1_umosx")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvnur"]
+atlas = ExtResource("1_umosx")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j80qw"]
+atlas = ExtResource("1_umosx")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_20cm6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23jat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8ifc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ckq1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hmv1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvnur")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j80qw")
+}],
+"loop": 1,
+"name": &"arrow",
+"speed": 10.0
+}]
+
 [node name="Arrow" type="Node2D" unique_id=844655716]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=403722303]
+sprite_frames = SubResource("SpriteFrames_20cm6")
+animation = &"arrow"
+frame_progress = 0.3728527
