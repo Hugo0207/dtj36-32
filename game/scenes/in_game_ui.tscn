@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://p7ush3o8u1rg"]
+
+[ext_resource type="Script" uid="uid://chm87umhonabe" path="res://scripts/in_game_ui.gd" id="1_kplmn"]
+
+[node name="InGameUi" type="Control" unique_id=571833889]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kplmn")
+
+[node name="TimerLabel" type="Label" parent="." unique_id=79844757]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45
+anchor_right = 0.55200005
+anchor_bottom = 0.065000005
+offset_right = 0.095947266
+offset_bottom = -0.12000275
+text = "01:30"
+horizontal_alignment = 1
+vertical_alignment = 1

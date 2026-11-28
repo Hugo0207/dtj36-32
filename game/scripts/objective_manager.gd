@@ -1,7 +1,13 @@
+class_name ObjectiveManager
 extends Node
 
+signal timer_update(int)
+
+@onready var timer: Timer = $ObjectiveTimer
+
+@export var time_to_complete: float
 @export var possible_objectives: Array[Objective]
-@export_range(1, 10) var objective_to_complete: int
+@export_range(1, 10) var objective_number: int = 1
 
 var todo_list: Array[Objective]
 
@@ -12,7 +18,7 @@ func _ready() -> void:
 	if pool.is_empty() :
 		print("EMPTY ARRAY")
 		return
-	for idx in range(objective_to_complete):
+	for idx in range(objective_number):
 		var picked_objective: Objective
 		picked_objective = pool.pick_random()
 		todo_list.append(picked_objective)
@@ -21,11 +27,18 @@ func _ready() -> void:
 			pool.append(last_picked_objective)
 		last_picked_objective = picked_objective
 	
-	if len(todo_list) == 0:
+	if todo_list.is_empty():
 		return
-	
+
 	todo_list[0].set_active(true)
 	todo_list[0].objective_completed.connect(_on_objective_completed)
+	
+	print(time_to_complete)
+	timer.start(time_to_complete)
+
+func _process(delta: float) -> void:
+	timer_update.emit(ceili(timer.time_left))
+	
 
 func _activate_next() -> void:
 	if todo_list.is_empty():
@@ -39,3 +52,7 @@ func _on_objective_completed() -> void:
 	print("OBJECTIVE COMPLETED")
 	todo_list.remove_at(0)
 	_activate_next()
+
+
+func _on_objective_timer_timeout() -> void:
+	print("OBJECTIVE FAILED")
