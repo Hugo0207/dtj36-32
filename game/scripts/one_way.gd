@@ -21,4 +21,4 @@ func _process(delta: float) -> void:
 	var player: Player = overlapping_area.get_parent()
 	
 	if player.direction.dot(DIRECTION) < COS_ANGLE:
-		print("One-way violated")
+		Globals.player_caught.emit(Globals.Law.ONE_WAY)
