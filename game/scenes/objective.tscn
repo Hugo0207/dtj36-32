@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b2fmxodhlcdul"]
+
+[ext_resource type="Script" uid="uid://cmp3v788mrbil" path="res://scripts/objective.gd" id="1_0jo4f"]
+[ext_resource type="Texture2D" uid="uid://drv4byape4jek" path="res://assets/UrbanPack/Tiles/tile_0024.png" id="2_l3owv"]
+[ext_resource type="Material" uid="uid://bc7whqhvetmh4" path="res://shaders/outline.tres" id="2_qhv5o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0jo4f"]
+radius = 11.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q5p1p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_l3owv")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Objective" type="Node2D" unique_id=633430850]
+script = ExtResource("1_0jo4f")
+outline_color = Color(0.9411765, 0.98039216, 0.5294118, 1)
+outline_width = 0.7
+
+[node name="CompletionBox" type="Area2D" parent="." unique_id=1577545794]
+
+[node name="CompletionShape" type="CollisionShape2D" parent="CompletionBox" unique_id=793829309]
+shape = SubResource("CircleShape2D_0jo4f")
+debug_color = Color(0.9529412, 0, 0.5647059, 0.47058824)
+
+[node name="Client" type="AnimatedSprite2D" parent="." unique_id=1590072992]
+material = ExtResource("2_qhv5o")
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_q5p1p")
+animation = &"idle"
+
+[connection signal="area_entered" from="CompletionBox" to="." method="_on_player_entered"]

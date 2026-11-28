@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dxwpcmmldsgvg" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://de20qyutrytgf" path="res://assets/Homemade/deliverygirl_right_idle-Sheet.png" id="2_g2els"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_y1xys"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
 atlas = ExtResource("2_g2els")
 region = Rect2(0, 0, 32, 32)
@@ -25,15 +27,14 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_q5p1p"]
-radius = 6.0
-
 [node name="Player" type="CharacterBody2D" unique_id=30217294]
 script = ExtResource("1_g2els")
 
+[node name="HitBox" type="Area2D" parent="." unique_id=65364659]
+
+[node name="HitShape" type="CollisionShape2D" parent="HitBox" unique_id=1325971064]
+position = Vector2(-1, 3)
+shape = SubResource("CircleShape2D_y1xys")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=883688239]
 sprite_frames = SubResource("SpriteFrames_q5p1p")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1597713356]
-position = Vector2(0, 2)
-shape = SubResource("CircleShape2D_q5p1p")
