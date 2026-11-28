@@ -3,7 +3,7 @@ extends Node2D
 
 signal objective_completed
 
-@onready var client: AnimatedSprite2D = $Client
+@onready var client: AnimatedSprite2D = $Body/Client
 
 @export var outline_color: Color
 @export_range(0,10) var outline_width: float

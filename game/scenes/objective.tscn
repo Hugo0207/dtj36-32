@@ -7,6 +7,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_0jo4f"]
 radius = 16.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_q5p1p"]
+radius = 9.0
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_q5p1p"]
 animations = [{
 "frames": [{
@@ -29,7 +32,13 @@ outline_width = 0.7
 shape = SubResource("CircleShape2D_0jo4f")
 debug_color = Color(0.9529412, 0, 0.5647059, 0.47058824)
 
-[node name="Client" type="AnimatedSprite2D" parent="." unique_id=1590072992]
+[node name="Body" type="CharacterBody2D" parent="." unique_id=534121350]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="Body" unique_id=1065341559]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_q5p1p")
+
+[node name="Client" type="AnimatedSprite2D" parent="Body" unique_id=1590072992]
 material = ExtResource("2_qhv5o")
 position = Vector2(0, -1)
 scale = Vector2(1.1875, 1.40625)
