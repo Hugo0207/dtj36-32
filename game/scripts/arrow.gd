@@ -1,11 +1,19 @@
-extends Node
+extends AnimatedSprite2D
+
+var goal: Node2D
+var goalPosition: Vector2
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func pointTo(target: Node2D) -> void:
+	if not is_instance_valid(target):
+		return
+		
+	goalPosition = target.global_position
+	look_at(goalPosition)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	#code de sauvetage si on trouve pas le target? genre la fleche apparait pas dans ce cas
+	
+	pointTo(goal)

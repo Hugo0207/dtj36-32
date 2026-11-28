@@ -57,4 +57,5 @@ animations = [{
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=403722303]
 sprite_frames = SubResource("SpriteFrames_20cm6")
 animation = &"arrow"
-frame_progress = 0.3728527
+frame = 3
+frame_progress = 0.6930257
