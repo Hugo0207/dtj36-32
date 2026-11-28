@@ -13,6 +13,8 @@ enum Transport {SCOOTER, BIKE}
 
 @export var transport: Transport
 
+@onready var sprite: AnimatedSprite2D = $Sprite
+
 var speed: float
 var direction: Vector2 = Vector2(1, 0)
 
@@ -27,6 +29,9 @@ func set_transport(transport: Transport) -> void:
 		#Transport.BIKE:
 			#return Vector2(0, 0)
 	#return Vector2(0,0)
+	
+func changeAnimation(animName: String) -> void:
+	sprite.play(animName)
 
 func _physics_process(delta: float) -> void:
 	var tangential_input: float = Input.get_axis("scooter_down", "scooter_up")
@@ -48,6 +53,19 @@ func _physics_process(delta: float) -> void:
 	direction = direction.rotated(normal_acceleration * delta)
 	
 	velocity = speed * direction
-	rotation = direction.angle()
+	var angle = direction.angle()
+	
+	if angle<-PI/4 and angle>(-3*PI/4):
+		rotation = angle+(PI/2)
+		changeAnimation('Up')
+	if angle<(-3*PI/4) or angle>(3*PI/4):
+		rotation = angle + PI
+		changeAnimation('Left')
+	if angle<(3*PI/4) and angle>(PI/4):
+		rotation = angle-(PI/2)
+		changeAnimation('Down')
+	if angle>(-PI/4) and angle<(PI/4):
+		rotation = angle
+		changeAnimation('Right')
 	
 	move_and_slide()
