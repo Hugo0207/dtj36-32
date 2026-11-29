@@ -128,16 +128,17 @@ color = Color(0.101960786, 0.101960786, 0.101960786, 1)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3
-anchor_top = 0.1
+anchor_top = 0.05
 anchor_right = 0.7
-anchor_bottom = 0.2
+anchor_bottom = 0.15
 offset_left = 0.13799286
 offset_top = 0.11199188
 offset_right = -0.060058594
 offset_bottom = -0.32000732
 theme_override_fonts/font = ExtResource("1_j674t")
 theme_override_font_sizes/font_size = 26
-text = "The state has issued new laws."
+text = "NEW CRIMES
+The state has issued new laws."
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -157,9 +158,9 @@ vertical_alignment = 1
 [node name="HBox" type="HBoxContainer" parent="Background" unique_id=1852671365]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.1
+anchor_left = 0.2
 anchor_top = 0.25
-anchor_right = 0.9
+anchor_right = 0.8
 anchor_bottom = 0.8
 
 [node name="LawNames" type="Label" parent="Background/HBox" unique_id=1003343300]
