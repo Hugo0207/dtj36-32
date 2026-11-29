@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bxb0uxdiuiw7i"]
 
 [ext_resource type="Script" uid="uid://cmhwjsp5o64uh" path="res://scripts/level_manager.gd" id="1_06fa7"]
-[ext_resource type="AudioStream" uid="uid://72iecxvw4iiv" path="res://assets/sounds/police_siren.mp3" id="2_5eglo"]
+[ext_resource type="AudioStream" uid="uid://3l6fgfcaqql1" path="res://assets/sounds/police_siren.mp3" id="2_5eglo"]
 [ext_resource type="AudioStream" uid="uid://o54f6coj8bua" path="res://assets/sounds/gameover.wav" id="3_2yrkd"]
 
 [node name="ObjectiveManager" type="Node" unique_id=1844823343]
