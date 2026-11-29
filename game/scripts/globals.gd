@@ -1,7 +1,7 @@
 extends Node
 
 enum Transport {SCOOTER, BIKE}
-enum Law {HARD_WORK, ONE_WAY}
+enum Law {HARD_WORK, ONE_WAY, KLAXON}
 
 func get_law_name(law: Globals.Law) -> String:
 	return Globals.Law.keys()[law]
@@ -10,20 +10,22 @@ signal player_caught(law: Law)
 signal level_completed
 signal game_completed
 signal level_started(level_data: LevelData)
-
+signal klaxon
 
 const LAW_TEXTS := {
-		Law.HARD_WORK: "Be late for a pizza delivery. Will be punished by death.",
-		Law.ONE_WAY: "Take a one way street the wrong way.",
+		Law.HARD_WORK: "Be late for a pizza delivery. This is a crime.",
+		Law.ONE_WAY: "Take a one way street the wrong way. This is a crime.",
+		Law.KLAXON: "Use the Honk. This is a crime.",
 }
 
 const LAW_NAMES := {
 	Law.HARD_WORK: "Hardwork",
 	Law.ONE_WAY: "One-way",
+	Law.KLAXON: "Honk"
 }
 
 var level_datas: Array[LevelData] = [
-	LevelData.new(120.0,0,2,Vector2(-690.0,811.0), [Law.HARD_WORK]), 
+	LevelData.new(120.0,0,2,Vector2(-690.0,811.0), [Law.HARD_WORK, Law.KLAXON]), 
 	LevelData.new(120.0,1,3,Vector2(-690.0,811.0), [Law.HARD_WORK, Law.ONE_WAY]), 
 	LevelData.new(90.0,2,3,Vector2(-690.0,811.0), [Law.HARD_WORK, Law.ONE_WAY])
 ]

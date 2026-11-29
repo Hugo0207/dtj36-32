@@ -12,7 +12,8 @@ var todo_list: Array[Objective]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Globals.player_caught.connect(_on_player_caught)
-
+	Globals.klaxon.connect(_on_klaxon)
+	
 func start_level(in_level_data: LevelData, in_teleport_player: bool) -> void:
 	level_data = in_level_data
 	if in_teleport_player:
@@ -68,5 +69,10 @@ func _on_objective_completed() -> void:
 func _on_objective_timer_timeout() -> void:
 	Globals.player_caught.emit(Globals.Law.HARD_WORK)
 
+func _on_klaxon() -> void:
+	if Globals.Law.KLAXON not in LevelManager.level_data.laws:
+		return
+	Globals.player_caught.emit(Globals.Law.KLAXON)
+	
 func _on_player_caught(law: Globals.Law) -> void:
 	timer.stop()

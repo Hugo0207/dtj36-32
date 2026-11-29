@@ -42,6 +42,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("klaxon"):
 		if !(klaxon.playing):
 			klaxon.play()
+		Globals.klaxon.emit()
 	
 	var tangential_acceleration: float
 	if tangential_input > 0.0:
