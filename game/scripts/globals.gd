@@ -8,7 +8,6 @@ func get_law_name(law: Globals.Law) -> String:
 
 signal player_caught(law: Law)
 signal level_completed
-signal game_over(law: Law)
 signal game_completed
 signal level_started(level_data: LevelData)
 
@@ -18,8 +17,13 @@ const LAW_TEXTS := {
 		Law.ONE_WAY: "Take a one way street the wrong way.",
 }
 
+const LAW_NAMES := {
+	Law.HARD_WORK: "Hardwork",
+	Law.ONE_WAY: "One-way",
+}
+
 var level_datas: Array[LevelData] = [
-	LevelData.new(120.0,0,2,2,Vector2(-690.0,811.0), [Law.HARD_WORK]), 
-	LevelData.new(120.0,1,3,2,Vector2(-690.0,811.0), [Law.HARD_WORK, Law.ONE_WAY]), 
-	LevelData.new(90.0,2,3,2,Vector2(-690.0,811.0), [Law.HARD_WORK, Law.ONE_WAY])
+	LevelData.new(120.0,0,2,Vector2(-690.0,811.0), [Law.HARD_WORK]), 
+	LevelData.new(120.0,1,3,Vector2(-690.0,811.0), [Law.HARD_WORK, Law.ONE_WAY]), 
+	LevelData.new(90.0,2,3,Vector2(-690.0,811.0), [Law.HARD_WORK, Law.ONE_WAY])
 ]

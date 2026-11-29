@@ -21,7 +21,7 @@ func _on_level_started(level_data: LevelData) -> void:
 	get_tree().paused = true
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.pressed and event is InputEventKey and event.physical_keycode == KEY_E and not event.is_echo():
+	if visible and event is InputEventKey and event.pressed and event.physical_keycode == KEY_E and not event.is_echo():
 		visible = false
 		get_tree().paused = false
 		get_viewport().set_input_as_handled() 

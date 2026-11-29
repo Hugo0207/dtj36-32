@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://blvvo3dpxl0o3" path="res://scenes/arrow_anchor.tscn" id="2_fnge6"]
 [ext_resource type="Texture2D" uid="uid://ddd3mgwg8gb7x" path="res://assets/Homemade/logo_pizza.png" id="4_fqvwy"]
 [ext_resource type="PackedScene" uid="uid://ccau0dw3v5315" path="res://scenes/LawAnnouncement.tscn" id="5_ria60"]
+[ext_resource type="Theme" uid="uid://bnkf2gtc1d2du" path="res://assets/Homemade/button.tres" id="6_6qwj3"]
+[ext_resource type="AudioStream" uid="uid://orn78baoog3o" path="res://assets/sounds/switch_005.ogg" id="7_276nr"]
 
 [node name="InGameUi" type="Control" unique_id=571833889]
 layout_mode = 3
@@ -89,7 +91,7 @@ offset_bottom = -194.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/normal_font = ExtResource("2_a45jx")
-theme_override_font_sizes/normal_font_size = 56
+theme_override_font_sizes/normal_font_size = 46
 text = "You have been arrested"
 horizontal_alignment = 1
 
@@ -106,7 +108,7 @@ offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/normal_font = ExtResource("2_a45jx")
-theme_override_font_sizes/normal_font_size = 56
+theme_override_font_sizes/normal_font_size = 46
 text = "Stop trepassing the law right now or you will be treated as the criminal you are"
 horizontal_alignment = 1
 
@@ -114,4 +116,46 @@ horizontal_alignment = 1
 layout_mode = 0
 
 [node name="LawAnnouncement" parent="." unique_id=1184498025 instance=ExtResource("5_ria60")]
+visible = false
 layout_mode = 0
+
+[node name="GameOver" type="Control" parent="." unique_id=1101114708]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverVBox" type="VBoxContainer" parent="GameOver" unique_id=970952808]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35
+anchor_top = 0.4
+anchor_right = 0.65
+anchor_bottom = 0.6
+theme_override_constants/separation = 12
+
+[node name="RetryButton" type="Button" parent="GameOver/GameOverVBox" unique_id=2027131120]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("6_6qwj3")
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_a45jx")
+theme_override_font_sizes/font_size = 42
+text = "RETRY"
+
+[node name="MainMenuButton" type="Button" parent="GameOver/GameOverVBox" unique_id=1271636507]
+layout_mode = 2
+theme = ExtResource("6_6qwj3")
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_a45jx")
+theme_override_font_sizes/font_size = 42
+text = "MAIN MENU"
+
+[node name="ButtonSfx" type="AudioStreamPlayer2D" parent="." unique_id=769709530]
+stream = ExtResource("7_276nr")
+
+[connection signal="pressed" from="GameOver/GameOverVBox/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="GameOver/GameOverVBox/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

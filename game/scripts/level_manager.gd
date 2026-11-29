@@ -8,7 +8,6 @@ signal objective_update()
 var level_data: LevelData
 
 var todo_list: Array[Objective]
-var tries_left: int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,7 +18,6 @@ func start_level(in_level_data: LevelData, in_teleport_player: bool) -> void:
 	if in_teleport_player:
 		GameManager.player.position = level_data.spawn_point
 	await get_tree().process_frame
-	tries_left = level_data.tries
 	todo_list.clear()
 	pick_objectives(find_possible_objectives())
 	Globals.level_started.emit(level_data)
@@ -68,14 +66,7 @@ func _on_objective_completed() -> void:
 	current.set_active(true)
 
 func _on_objective_timer_timeout() -> void:
-	Globals.game_over.emit(Globals.Law.HARD_WORK)
+	Globals.player_caught.emit(Globals.Law.HARD_WORK)
 
 func _on_player_caught(law: Globals.Law) -> void:
-	print("Player caught by law: ", Globals.get_law_name(law))
-	tries_left -= 1
-	
-	if tries_left == 0:
-		print("Game over")
-		Globals.game_over.emit(law)
-	else:
-		pass
+	timer.stop()

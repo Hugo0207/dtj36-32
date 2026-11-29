@@ -5,6 +5,7 @@ extends Control
 @onready var help_scene: Control = $HelpScene
 
 func _on_play_button_pressed() -> void:
+	title_container.visible = false
 	button_sfx.play()
 	await button_sfx.finished
 	load_game_scene()

@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cmp3v788mrbil" path="res://scripts/objective.gd" id="1_0jo4f"]
 [ext_resource type="Material" uid="uid://bc7whqhvetmh4" path="res://shaders/outline.tres" id="2_qhv5o"]
-[ext_resource type="Texture2D" uid="uid://dgiv23ij5wwny" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="3_qhv5o"]
+[ext_resource type="Texture2D" uid="uid://dq7w3syhxx4oo" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="3_qhv5o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0jo4f"]
-radius = 110.00455
+radius = 66.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_q5p1p"]
 radius = 11.0
