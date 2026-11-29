@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bsrarbeksb22y" path="res://assets/Homemade/background_game.PNG" id="1_ekxnf"]
 [ext_resource type="Script" uid="uid://bstpggrrpuv1t" path="res://scripts/main_menu.gd" id="1_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://cw5unxsaabote" path="res://assets/Homemade/deliverygirl_left_idle-Sheet.png" id="2_bqqt6"]
-[ext_resource type="Texture2D" uid="uid://dspgul60xoavl" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="3_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://dq7w3syhxx4oo" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="3_bqqt6"]
 [ext_resource type="FontFile" uid="uid://csllmtiabhpco" path="res://assets/font/Quantico-Bold.ttf" id="4_wu84c"]
 [ext_resource type="Theme" uid="uid://bnkf2gtc1d2du" path="res://assets/Homemade/button.tres" id="5_8ln24"]
 [ext_resource type="AudioStream" uid="uid://orn78baoog3o" path="res://assets/sounds/switch_005.ogg" id="7_oa1go"]
