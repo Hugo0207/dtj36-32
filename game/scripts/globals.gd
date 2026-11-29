@@ -1,7 +1,7 @@
 extends Node
 
 enum Transport {SCOOTER, BIKE}
-enum Law {HARD_WORK, ONE_WAY, KLAXON, LEAN_LEFT}
+enum Law {HARD_WORK, ONE_WAY, KLAXON, LEAN_LEFT, GRASS}
 
 func get_law_name(law: Globals.Law) -> String:
 	return Globals.Law.keys()[law]
@@ -17,14 +17,16 @@ const LAW_TEXTS := {
 		Law.HARD_WORK: "Be late for a pizza delivery.",
 		Law.ONE_WAY: "Take a one way street the wrong way.",
 		Law.KLAXON: "Honking.",
-		Law.LEAN_LEFT: "Leaning to the left."
+		Law.LEAN_LEFT: "Leaning to the left.",
+		Law.GRASS: "Driving on grass."
 }
 
 const LAW_NAMES := {
 	Law.HARD_WORK: "Hardwork",
 	Law.ONE_WAY: "One-way",
 	Law.KLAXON: "Honk",
-	Law.LEAN_LEFT: "Left leaning"
+	Law.LEAN_LEFT: "Left leaning",
+	Law.GRASS: "Grass driving"
 }
 
 var level_datas: Array[LevelData] = [

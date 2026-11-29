@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cocte2no6fre3"]
+
+[ext_resource type="Script" uid="uid://xvopr32hj7e" path="res://scripts/grass_driving.gd" id="1_nncf6"]
+
+[node name="GrassDriving" type="Area2D" unique_id=1464440946]
+collision_mask = 2
+script = ExtResource("1_nncf6")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=500268888]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]
