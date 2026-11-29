@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://csllmtiabhpco" path="res://assets/font/Quantico-Bold.ttf" id="2_a45jx"]
 [ext_resource type="PackedScene" uid="uid://blvvo3dpxl0o3" path="res://scenes/arrow_anchor.tscn" id="2_fnge6"]
 [ext_resource type="Texture2D" uid="uid://ddd3mgwg8gb7x" path="res://assets/Homemade/logo_pizza.png" id="4_fqvwy"]
+[ext_resource type="PackedScene" uid="uid://ccau0dw3v5315" path="res://scenes/LawAnnouncement.tscn" id="5_ria60"]
 
 [node name="InGameUi" type="Control" unique_id=571833889]
 layout_mode = 3
@@ -110,4 +111,7 @@ text = "Stop trepassing the law right now or you will be treated as the criminal
 horizontal_alignment = 1
 
 [node name="ArrowAnchor" parent="." unique_id=578405993 instance=ExtResource("2_fnge6")]
+layout_mode = 0
+
+[node name="LawAnnouncement" parent="." unique_id=1184498025 instance=ExtResource("5_ria60")]
 layout_mode = 0

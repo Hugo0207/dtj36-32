@@ -488,9 +488,9 @@ speed = 70.0
 tolerance = 10.0
 
 [node name="WalkingNPC6" parent="WalkNPCFolder" unique_id=383206219 instance=ExtResource("9_0tnpc")]
-position = Vector2(-152, 465)
-end = Vector2(-148, 203)
-speed = 70.0
+position = Vector2(-623, 76)
+end = Vector2(-1088, 77)
+speed = 50.0
 tolerance = 10.0
 
 [node name="Audio" type="Node2D" parent="." unique_id=1841649119]
