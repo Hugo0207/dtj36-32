@@ -19,16 +19,16 @@ const LAW_TEXTS := {
 	Law.KLAXON: "Honking.",
 	Law.LEAN_LEFT: "Leaning to the left.",
 	Law.GRASS: "Driving on grass.",
-	Law.POLLUTION: "Polluting.",
+	Law.POLLUTION: "Driving.",
 }
 
 const LAW_NAMES := {
-	Law.HARD_WORK: "Hardwork",
-	Law.ONE_WAY: "One-way",
-	Law.KLAXON: "Honk",
-	Law.LEAN_LEFT: "Left leaning",
-	Law.GRASS: "Grass driving",
-	Law.POLLUTION: "Anti-pollution",
+	Law.HARD_WORK: "Laziness",
+	Law.ONE_WAY: "One-Way",
+	Law.KLAXON: "Noisiness",
+	Law.LEAN_LEFT: "Leftist",
+	Law.GRASS: "Flower Assault",
+	Law.POLLUTION: "Pollution",
 }
 
 var level_datas: Array[LevelData] = [
