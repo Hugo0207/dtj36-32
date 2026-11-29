@@ -40,7 +40,6 @@ func _physics_process(delta: float) -> void:
 	var normal_input: float = Input.get_axis("scooter_left", "scooter_right")
 	
 	if Input.is_action_just_pressed("klaxon"):
-		print("klaxon")
 		if !(klaxon.playing):
 			klaxon.play()
 	

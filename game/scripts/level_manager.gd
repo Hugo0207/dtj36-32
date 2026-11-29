@@ -55,6 +55,7 @@ func _process(delta: float) -> void:
 	timer_update.emit(ceili(timer.time_left))
 	
 func _on_objective_completed() -> void:
+	
 	todo_list.remove_at(0)
 	if todo_list.is_empty():
 		Globals.level_completed.emit()

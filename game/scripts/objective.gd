@@ -8,6 +8,7 @@ signal objective_completed
 @export var outline_color: Color
 @export_range(0,10) var outline_width: float
 @export var levels: Array[int] = []
+@onready var reward: AudioStreamPlayer = $"../../Audio/Reward"
 
 var is_active := false
 
@@ -21,9 +22,10 @@ func _ready() -> void:
 func set_active(active: bool) -> void:
 	is_active = active
 	client.set_instance_shader_parameter("width", outline_width if active else 0.0)
-
+	
 func _on_player_entered(area: Area2D) -> void:
 	var player = area.get_parent() as Player
 	if area.name == "HitBox" && is_active == true:
 		objective_completed.emit()
+		reward.play()
 		set_active(false)
