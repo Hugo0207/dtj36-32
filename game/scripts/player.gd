@@ -47,6 +47,10 @@ func _physics_process(delta: float) -> void:
 			klaxon.play()
 		Globals.klaxon.emit()
 	
+	if Input.is_action_just_pressed("scooter_up") and Globals.Law.POLLUTION in LevelManager.level_data.laws:
+		await get_tree().create_timer(0.5).timeout
+		Globals.player_caught.emit(Globals.Law.POLLUTION)
+	
 	var tangential_acceleration: float
 	if tangential_input > 0.0:
 		tangential_acceleration = acceleration_strength
