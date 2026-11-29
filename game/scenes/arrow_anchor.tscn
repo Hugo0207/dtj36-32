@@ -23,10 +23,6 @@ region = Rect2(96, 0, 32, 32)
 atlas = ExtResource("2_0f2o3")
 region = Rect2(128, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jlb72"]
-atlas = ExtResource("2_0f2o3")
-region = Rect2(160, 0, 32, 32)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_8bdhr"]
 animations = [{
 "frames": [{
@@ -46,7 +42,16 @@ animations = [{
 "texture": SubResource("AtlasTexture_qinws")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jlb72")
+"texture": SubResource("AtlasTexture_qinws")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_04xgm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_276nr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6qwj3")
 }],
 "loop": 1,
 "name": &"arrow",
@@ -63,5 +68,4 @@ script = ExtResource("1_6ckcy")
 [node name="Arrow" type="AnimatedSprite2D" parent="." unique_id=46746689]
 sprite_frames = SubResource("SpriteFrames_8bdhr")
 animation = &"arrow"
-frame = 1
-frame_progress = 0.39243534
+frame_progress = 0.6940382

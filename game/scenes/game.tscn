@@ -492,7 +492,6 @@ tolerance = 10.0
 [node name="Audio" type="Node2D" parent="." unique_id=1841649119]
 
 [node name="Klaxon" type="AudioStreamPlayer" parent="Audio" unique_id=299460179]
-stream = ExtResource("10_vtaks")
 volume_db = -20.0
 
 [node name="Reward" type="AudioStreamPlayer" parent="Audio" unique_id=1582096530]
