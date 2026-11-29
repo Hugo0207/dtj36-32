@@ -33,5 +33,7 @@ var level_datas: Array[LevelData] = [
 	LevelData.new(120.0,1,3,Vector2(-690.0,811.0), [Law.HARD_WORK, Law.ONE_WAY]), 
 	LevelData.new(90.0,2,3,Vector2(-690.0,811.0), [Law.HARD_WORK, Law.ONE_WAY, Law.KLAXON]),
 	LevelData.new(90.0,3,3,Vector2(-690.0,811.0), [Law.HARD_WORK, Law.ONE_WAY, Law.KLAXON, Law.LEAN_LEFT])
-
 ]
+
+func _ready():
+	seed(31)
