@@ -7,7 +7,6 @@ var player: Player
 func _ready() -> void:
 	Globals.game_over.connect(_on_game_over)
 	Globals.level_completed.connect(_on_level_completed)
-	LevelManager.start_level(Globals.level_datas[current_level], false)
 
 func _on_game_over(law: Globals.Law) -> void:
 	print("Game over by law: ", Globals.get_law_name(law))
