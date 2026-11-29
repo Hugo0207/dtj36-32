@@ -34,48 +34,60 @@ position = Vector2(-579, -425.00003)
 
 [node name="Objective" parent="ObjectivesFolder" unique_id=633430850 instance=ExtResource("6_gee14")]
 position = Vector2(-1219, 838)
+outline_width = 1.0
 levels = Array[int]([1])
 
 [node name="Objective2" parent="ObjectivesFolder" unique_id=1735191056 instance=ExtResource("6_gee14")]
 position = Vector2(-1122, 849)
+outline_width = 1.0
 levels = Array[int]([1, 2])
 
 [node name="Objective9" parent="ObjectivesFolder" unique_id=1669898757 instance=ExtResource("6_gee14")]
 position = Vector2(-1121, 925)
+outline_width = 1.0
 levels = Array[int]([1, 2])
 
 [node name="Objective11" parent="ObjectivesFolder" unique_id=1162017080 instance=ExtResource("6_gee14")]
 position = Vector2(-990, 811)
+outline_width = 1.0
 levels = Array[int]([2])
 
 [node name="Objective12" parent="ObjectivesFolder" unique_id=1256752975 instance=ExtResource("6_gee14")]
 position = Vector2(-992, 878)
+outline_width = 1.0
 levels = Array[int]([2])
 
 [node name="Objective10" parent="ObjectivesFolder" unique_id=1878116251 instance=ExtResource("6_gee14")]
 position = Vector2(-1125, 781)
+outline_width = 1.0
 levels = Array[int]([1, 2])
 
 [node name="Objective4" parent="ObjectivesFolder" unique_id=1038586233 instance=ExtResource("6_gee14")]
 position = Vector2(-1450, 853)
+outline_width = 1.0
 levels = Array[int]([0])
 
 [node name="Objective5" parent="ObjectivesFolder" unique_id=834431679 instance=ExtResource("6_gee14")]
 position = Vector2(-1448, 903)
+outline_width = 1.0
 levels = Array[int]([0])
 
 [node name="Objective7" parent="ObjectivesFolder" unique_id=1721770668 instance=ExtResource("6_gee14")]
 position = Vector2(-1454, 797)
+outline_width = 1.0
 levels = Array[int]([0])
 
 [node name="Objective8" parent="ObjectivesFolder" unique_id=1814691726 instance=ExtResource("6_gee14")]
 position = Vector2(-1324, 849)
+outline_width = 1.0
 levels = Array[int]([0, 1])
 
 [node name="Objective6" parent="ObjectivesFolder" unique_id=1013668787 instance=ExtResource("6_gee14")]
 position = Vector2(-1328, 922)
+outline_width = 1.0
 levels = Array[int]([0, 1])
 
 [node name="Objective3" parent="ObjectivesFolder" unique_id=306389009 instance=ExtResource("6_gee14")]
 position = Vector2(-1322, 792)
+outline_width = 1.0
 levels = Array[int]([0, 1])
