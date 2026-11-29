@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://cbxnales4ywyv" path="res://scenes/car.tscn" id="8_gee14"]
 [ext_resource type="PackedScene" uid="uid://xto3ulw6tktl" path="res://scenes/walking_npc.tscn" id="9_0tnpc"]
 [ext_resource type="AudioStream" uid="uid://yva6xm40vbp" path="res://assets/sounds/reward_1.wav" id="11_kvpfn"]
-[ext_resource type="AudioStream" uid="uid://pusqfcfyor33" path="res://assets/sounds/ambiance_2.wav" id="12_trtic"]
 [ext_resource type="AudioStream" uid="uid://cy6rkrkca7k0v" path="res://assets/sounds/horn_not_bugged.mp3" id="13_kvuet"]
 [ext_resource type="AudioStream" uid="uid://do26hpd4iksmg" path="res://assets/sounds/engine_1.mp3" id="13_trtic"]
 
@@ -495,11 +494,6 @@ tolerance = 10.0
 [node name="Reward" type="AudioStreamPlayer" parent="Audio" unique_id=1582096530]
 stream = ExtResource("11_kvpfn")
 volume_db = -5.0
-
-[node name="Ambiance" type="AudioStreamPlayer" parent="Audio" unique_id=473212670]
-stream = ExtResource("12_trtic")
-volume_db = -10.0
-autoplay = true
 
 [node name="Engine" type="AudioStreamPlayer" parent="Audio" unique_id=1265485609]
 stream = ExtResource("13_trtic")

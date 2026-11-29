@@ -4,6 +4,9 @@ signal timer_update(int)
 signal objective_update()
 
 @onready var timer: Timer = $ObjectiveTimer
+@onready var police_siren: AudioStreamPlayer = $PoliceSiren
+@onready var game_over_sound: AudioStreamPlayer = $GameOverSound
+@onready var decree: AudioStreamPlayer = $Decree
 
 var level_data: LevelData
 
@@ -76,3 +79,4 @@ func _on_klaxon() -> void:
 	
 func _on_player_caught(law: Globals.Law) -> void:
 	timer.stop()
+	police_siren.play()

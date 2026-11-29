@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Globals="*uid://dkt2770dpvhqe"
 GameManager="*uid://dl25fc8anx5w3"
 LevelManager="*uid://bxb0uxdiuiw7i"
+AmbianceMusic="*uid://ceyt42jlco2xc"
 
 [display]
 

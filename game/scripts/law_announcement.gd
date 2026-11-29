@@ -1,6 +1,7 @@
 extends Control
 
 @onready var law_list: Label = $Background/LawList
+@onready var law_sound: AudioStreamPlayer = $LawSound
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,6 +19,7 @@ func _on_level_started(level_data: LevelData) -> void:
 		lines.append("• " + Globals.LAW_TEXTS[law])
 	law_list.text = "\n".join(lines)
 	visible = true
+	law_sound.play()
 	get_tree().paused = true
 	
 func _unhandled_input(event: InputEvent) -> void:

@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://csllmtiabhpco" path="res://assets/font/Quantico-Bold.ttf" id="1_j674t"]
 [ext_resource type="Script" uid="uid://bmlwgbwybfhks" path="res://scripts/law_announcement.gd" id="1_tychp"]
+[ext_resource type="AudioStream" uid="uid://bqxmnwf35s43i" path="res://assets/sounds/law_sound.mp3" id="3_dkau0"]
 
 [node name="LawAnnouncement" type="Control" unique_id=1184498025]
 layout_mode = 3
@@ -43,3 +44,6 @@ offset_bottom = 567.0
 theme_override_fonts/font = ExtResource("1_j674t")
 theme_override_font_sizes/font_size = 18
 text = "Press E to continue"
+
+[node name="LawSound" type="AudioStreamPlayer" parent="." unique_id=443631840]
+stream = ExtResource("3_dkau0")
