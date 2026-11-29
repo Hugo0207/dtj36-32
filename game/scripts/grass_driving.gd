@@ -21,7 +21,6 @@ func _process(delta: float) -> void:
 	
 	var overlapping_area = overlapping_areas[0]
 	var player: Player = overlapping_area.get_parent()
-	await get_tree().create_timer(0.5).timeout
 	catch_player()
 
 func catch_player() -> void:
