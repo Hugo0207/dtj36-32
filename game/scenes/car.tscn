@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://cbxnales4ywyv"]
+
+[ext_resource type="PackedScene" uid="uid://o5p0htevst57" path="res://scenes/obstacle.tscn" id="1_c35m8"]
+[ext_resource type="Texture2D" uid="uid://dq7w3syhxx4oo" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="2_qt2eu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0tnpc"]
+size = Vector2(28, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50v30"]
+atlas = ExtResource("2_qt2eu")
+region = Rect2(270, 266, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cp117"]
+atlas = ExtResource("2_qt2eu")
+region = Rect2(292, 234, 24, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3mrxu"]
+atlas = ExtResource("2_qt2eu")
+region = Rect2(318, 266, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qt2eu"]
+atlas = ExtResource("2_qt2eu")
+region = Rect2(270, 234, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4clw4"]
+atlas = ExtResource("2_qt2eu")
+region = Rect2(320, 234, 16, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtldb"]
+atlas = ExtResource("2_qt2eu")
+region = Rect2(336, 236, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctevm"]
+atlas = ExtResource("2_qt2eu")
+region = Rect2(341, 256, 22, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uraa1"]
+atlas = ExtResource("2_qt2eu")
+region = Rect2(341, 272, 22, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gm33m"]
+atlas = ExtResource("2_qt2eu")
+region = Rect2(352, 236, 16, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c35m8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50v30")
+}],
+"loop": 1,
+"name": &"Car1Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cp117")
+}],
+"loop": 1,
+"name": &"Car1Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cp117")
+}],
+"loop": 1,
+"name": &"Car1Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3mrxu")
+}],
+"loop": 1,
+"name": &"Car1Up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qt2eu")
+}],
+"loop": 1,
+"name": &"Car2Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cp117")
+}],
+"loop": 1,
+"name": &"Car2Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cp117")
+}],
+"loop": 1,
+"name": &"Car2Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4clw4")
+}],
+"loop": 1,
+"name": &"Car2Up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtldb")
+}],
+"loop": 1,
+"name": &"Car3Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ctevm")
+}],
+"loop": 1,
+"name": &"Car3Left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uraa1")
+}],
+"loop": 1,
+"name": &"Car3Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gm33m")
+}],
+"loop": 1,
+"name": &"Car3Up",
+"speed": 5.0
+}]
+
+[node name="Car" unique_id=1812880514 instance=ExtResource("1_c35m8")]
+obstacle_name = "Car"
+model_nb = 2
+
+[node name="CollisionShape" parent="." index="0" unique_id=2042014527]
+position = Vector2(0, 1)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_0tnpc")
+
+[node name="AnimatedSprite" parent="." index="1" unique_id=900941361]
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("SpriteFrames_c35m8")
+animation = &"Car2Left"

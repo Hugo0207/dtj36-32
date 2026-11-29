@@ -22,10 +22,10 @@ func _process(delta: float) -> void:
 		return
 	
 	var overlapping_area = overlapping_areas[0]
-	var player: Player = overlapping_area.get_parent()
-	
-	if player.direction.dot(DIRECTION) > COS_ANGLE:
-		catch_player()
+	if overlapping_area.get_parent() is Player:
+		var player: Player = overlapping_area.get_parent()
+		if player.direction.dot(DIRECTION) < COS_ANGLE:
+			catch_player()
 
 func catch_player() -> void:
 	if not enable:

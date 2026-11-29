@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://b2fmxodhlcdul" path="res://scenes/objective.tscn" id="6_gee14"]
 [ext_resource type="PackedScene" uid="uid://p7ush3o8u1rg" path="res://scenes/in_game_ui.tscn" id="7_0tnpc"]
 [ext_resource type="Script" uid="uid://cf0d2i7yd3kp8" path="res://scripts/catch_animation.gd" id="7_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://cbxnales4ywyv" path="res://scenes/car.tscn" id="8_gee14"]
+[ext_resource type="PackedScene" uid="uid://xto3ulw6tktl" path="res://scenes/walking_npc.tscn" id="9_0tnpc"]
 
 [sub_resource type="Animation" id="Animation_gee14"]
 length = 0.001
@@ -96,9 +98,11 @@ _data = {
 
 [node name="Map" parent="." unique_id=791129302 instance=ExtResource("2_yqjtg")]
 
+[node name="Map2" parent="." unique_id=38126556 instance=ExtResource("2_yqjtg")]
+
 [node name="Player" parent="." unique_id=30217294 instance=ExtResource("1_uwrxv")]
 z_index = 10
-position = Vector2(-690, 811)
+position = Vector2(-706, 911)
 rotation = -1.5707964
 
 [node name="Camera" parent="." unique_id=1232356196 node_paths=PackedStringArray("target") instance=ExtResource("3_lnu2h")]
@@ -184,3 +188,290 @@ libraries/ = SubResource("AnimationLibrary_u5sy4")
 script = ExtResource("7_u5sy4")
 camera = NodePath("../Camera")
 player = NodePath("../Player")
+
+[node name="CarFolder" type="Node" parent="." unique_id=1473535390]
+
+[node name="Car" parent="CarFolder" unique_id=1812880514 instance=ExtResource("8_gee14")]
+position = Vector2(-1741, 947)
+end = Vector2(-411, 947)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car13" parent="CarFolder" unique_id=1851292650 instance=ExtResource("8_gee14")]
+position = Vector2(-1977, 1781)
+end = Vector2(-1979, 1172)
+speed = 175.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car19" parent="CarFolder" unique_id=1572917450 instance=ExtResource("8_gee14")]
+position = Vector2(-1173, 1445)
+end = Vector2(-1942, 1444)
+speed = 175.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car14" parent="CarFolder" unique_id=1736366694 instance=ExtResource("8_gee14")]
+position = Vector2(168, 1113)
+end = Vector2(-552, 1120)
+speed = 175.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car15" parent="CarFolder" unique_id=1309258508 instance=ExtResource("8_gee14")]
+position = Vector2(-590, 992)
+end = Vector2(-590, 1668)
+speed = 150.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car16" parent="CarFolder" unique_id=38258594 instance=ExtResource("8_gee14")]
+position = Vector2(-1101, 1828)
+end = Vector2(-1099, 994)
+speed = 200.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car6" parent="CarFolder" unique_id=351180272 instance=ExtResource("8_gee14")]
+position = Vector2(-800, 430)
+end = Vector2(-226, 426)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car7" parent="CarFolder" unique_id=1528360516 instance=ExtResource("8_gee14")]
+position = Vector2(220, 734)
+end = Vector2(-375, 736)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car2" parent="CarFolder" unique_id=458498358 instance=ExtResource("8_gee14")]
+position = Vector2(-1126, -371)
+end = Vector2(-1130, 81)
+speed = 75.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car8" parent="CarFolder" unique_id=1303534320 instance=ExtResource("8_gee14")]
+position = Vector2(-2804, -770)
+end = Vector2(-982, -774)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car5" parent="CarFolder" unique_id=1711812351 instance=ExtResource("8_gee14")]
+position = Vector2(295, 1043)
+end = Vector2(293, -175)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car3" parent="CarFolder" unique_id=1741211786 instance=ExtResource("8_gee14")]
+position = Vector2(-938, -491)
+end = Vector2(-941, -1119)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car18" parent="CarFolder" unique_id=1146471054 instance=ExtResource("8_gee14")]
+position = Vector2(128, -446)
+end = Vector2(132, -217)
+speed = 100.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car11" parent="CarFolder" unique_id=370527576 instance=ExtResource("8_gee14")]
+position = Vector2(-906, -944)
+end = Vector2(176, -949)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car12" parent="CarFolder" unique_id=2105397695 instance=ExtResource("8_gee14")]
+position = Vector2(-2445, -813)
+end = Vector2(-2441, -1122)
+speed = 150.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car9" parent="CarFolder" unique_id=142664057 instance=ExtResource("8_gee14")]
+position = Vector2(-378, -867)
+end = Vector2(-378, -484)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car10" parent="CarFolder" unique_id=1902511482 instance=ExtResource("8_gee14")]
+position = Vector2(112, -862)
+end = Vector2(123, -543)
+speed = 100.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car4" parent="CarFolder" unique_id=533794171 instance=ExtResource("8_gee14")]
+position = Vector2(-2195, 162)
+end = Vector2(254, 124)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car17" parent="CarFolder" unique_id=256439803 instance=ExtResource("8_gee14")]
+position = Vector2(-2471, 1192)
+end = Vector2(-2467, -25)
+speed = 225.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="WalkNPCFolder" type="Node" parent="." unique_id=751355541]
+
+[node name="WalkingNPC" parent="WalkNPCFolder" unique_id=1280066764 instance=ExtResource("9_0tnpc")]
+position = Vector2(-493, 870)
+end = Vector2(-779, 871)
+speed = 60.0
+tolerance = 10.0
+
+[node name="WalkingNPC2" parent="WalkNPCFolder" unique_id=1809409266 instance=ExtResource("9_0tnpc")]
+position = Vector2(-120, 834)
+end = Vector2(-350, 835)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC17" parent="WalkNPCFolder" unique_id=1552347453 instance=ExtResource("9_0tnpc")]
+position = Vector2(-275, 205)
+end = Vector2(-758, 197)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC18" parent="WalkNPCFolder" unique_id=2060631894 instance=ExtResource("9_0tnpc")]
+position = Vector2(-76, -103)
+end = Vector2(29, -100)
+speed = 20.0
+tolerance = 10.0
+
+[node name="WalkingNPC3" parent="WalkNPCFolder" unique_id=823063325 instance=ExtResource("9_0tnpc")]
+position = Vector2(-922, 869)
+end = Vector2(-1665, 871)
+speed = 70.0
+tolerance = 10.0
+
+[node name="WalkingNPC13" parent="WalkNPCFolder" unique_id=403485403 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1060, 1428)
+end = Vector2(-1062, 982)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC14" parent="WalkNPCFolder" unique_id=1196520054 instance=ExtResource("9_0tnpc")]
+position = Vector2(-664, 1479)
+end = Vector2(-1028, 1477)
+speed = 50.0
+tolerance = 10.0
+
+[node name="WalkingNPC15" parent="WalkNPCFolder" unique_id=1427461129 instance=ExtResource("9_0tnpc")]
+position = Vector2(-305, 1640)
+end = Vector2(-507, 1641)
+speed = 60.0
+tolerance = 10.0
+
+[node name="WalkingNPC7" parent="WalkNPCFolder" unique_id=704359117 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1015, 703)
+end = Vector2(-1191, 728)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC10" parent="WalkNPCFolder" unique_id=60540432 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1486, 795)
+end = Vector2(-1472, 693)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC11" parent="WalkNPCFolder" unique_id=1767761207 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1790, 558)
+end = Vector2(-2379, 557)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC12" parent="WalkNPCFolder" unique_id=800730558 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1771, 86)
+end = Vector2(-2085, 86)
+speed = 50.0
+tolerance = 10.0
+
+[node name="WalkingNPC16" parent="WalkNPCFolder" unique_id=111326819 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1783, -425)
+end = Vector2(-2099, -420)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC20" parent="WalkNPCFolder" unique_id=1573498015 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1971, -805)
+end = Vector2(-2173, -807)
+speed = 60.0
+tolerance = 10.0
+
+[node name="WalkingNPC21" parent="WalkNPCFolder" unique_id=2125307141 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1192, -807)
+end = Vector2(-1430, -810)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC22" parent="WalkNPCFolder" unique_id=889520841 instance=ExtResource("9_0tnpc")]
+position = Vector2(-715, -700)
+end = Vector2(-715, -640)
+speed = 50.0
+tolerance = 2.0
+
+[node name="WalkingNPC23" parent="WalkNPCFolder" unique_id=1299232049 instance=ExtResource("9_0tnpc")]
+position = Vector2(-655, -700)
+end = Vector2(-715, -700)
+speed = 50.0
+tolerance = 2.0
+
+[node name="WalkingNPC24" parent="WalkNPCFolder" unique_id=904058412 instance=ExtResource("9_0tnpc")]
+position = Vector2(-715, -640)
+end = Vector2(-655, -640)
+speed = 50.0
+tolerance = 2.0
+
+[node name="WalkingNPC25" parent="WalkNPCFolder" unique_id=2100632800 instance=ExtResource("9_0tnpc")]
+position = Vector2(-655, -640)
+end = Vector2(-655, -700)
+speed = 50.0
+tolerance = 2.0
+
+[node name="WalkingNPC19" parent="WalkNPCFolder" unique_id=226888981 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1782, -401)
+end = Vector2(-2081, -402)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC8" parent="WalkNPCFolder" unique_id=406756015 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1472, 445)
+end = Vector2(-1477, 313)
+speed = 30.0
+tolerance = 10.0
+
+[node name="WalkingNPC9" parent="WalkNPCFolder" unique_id=756665040 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1049, 383)
+end = Vector2(-1142, 367)
+speed = 10.0
+tolerance = 10.0
+
+[node name="WalkingNPC4" parent="WalkNPCFolder" unique_id=846352269 instance=ExtResource("9_0tnpc")]
+position = Vector2(-520, 505)
+end = Vector2(-801, 505)
+speed = 70.0
+tolerance = 10.0
+
+[node name="WalkingNPC5" parent="WalkNPCFolder" unique_id=48031245 instance=ExtResource("9_0tnpc")]
+position = Vector2(-152, 465)
+end = Vector2(-148, 203)
+speed = 70.0
+tolerance = 10.0
+
+[node name="WalkingNPC6" parent="WalkNPCFolder" unique_id=383206219 instance=ExtResource("9_0tnpc")]
+position = Vector2(-152, 465)
+end = Vector2(-148, 203)
+speed = 70.0
+tolerance = 10.0
