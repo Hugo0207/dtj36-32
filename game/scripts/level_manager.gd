@@ -79,4 +79,5 @@ func _on_klaxon() -> void:
 	
 func _on_player_caught(law: Globals.Law) -> void:
 	timer.stop()
-	police_siren.play()
+	if police_siren.finished:
+		police_siren.play()

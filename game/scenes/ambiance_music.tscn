@@ -6,4 +6,5 @@
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=141094037]
 stream = ExtResource("1_eb4nk")
+volume_db = -10.0
 autoplay = true
