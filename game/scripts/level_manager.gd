@@ -21,6 +21,7 @@ func start_level(in_level_data: LevelData, in_teleport_player: bool) -> void:
 	tries_left = level_data.tries
 	todo_list.clear()
 	pick_objectives(find_possible_objectives())
+	Globals.level_started.emit(level_data)
 	timer.start(level_data.time_to_complete)
 
 func find_possible_objectives() -> Array[Objective]:
