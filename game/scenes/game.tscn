@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cf0d2i7yd3kp8" path="res://scripts/catch_animation.gd" id="7_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://cbxnales4ywyv" path="res://scenes/car.tscn" id="8_gee14"]
 [ext_resource type="PackedScene" uid="uid://xto3ulw6tktl" path="res://scenes/walking_npc.tscn" id="9_0tnpc"]
+[ext_resource type="AudioStream" uid="uid://cmq22u3l46rc3" path="res://assets/sounds/horn.wav" id="10_vtaks"]
 
 [sub_resource type="Animation" id="Animation_gee14"]
 length = 0.001
@@ -486,3 +487,9 @@ position = Vector2(-152, 465)
 end = Vector2(-148, 203)
 speed = 70.0
 tolerance = 10.0
+
+[node name="Audio" type="Node2D" parent="." unique_id=1841649119]
+
+[node name="Klaxon" type="AudioStreamPlayer" parent="Audio" unique_id=299460179]
+stream = ExtResource("10_vtaks")
+volume_db = -20.0

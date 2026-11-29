@@ -8,6 +8,7 @@ extends CharacterBody2D
 @export_range(0, 5000) var speed_maniability_decay: float = 10
 @export_range(0, 5000) var maniability_debuf: float = 100
 @export_range(0, 500) var maniability: float = 300
+@onready var klaxon: AudioStreamPlayer = $"../Audio/Klaxon"
 
 @export var transport: Globals.Transport
 
@@ -37,6 +38,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var tangential_input: float = Input.get_axis("scooter_down", "scooter_up")
 	var normal_input: float = Input.get_axis("scooter_left", "scooter_right")
+	
+	if Input.is_action_just_pressed("klaxon"):
+		print("klaxon")
+		if !(klaxon.playing):
+			klaxon.play()
 	
 	var tangential_acceleration: float
 	if tangential_input > 0.0:
