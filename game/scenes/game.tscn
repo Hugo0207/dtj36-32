@@ -3,12 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://casgcs7q8ujxx" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://0gsf7nw0dqri" path="res://scenes/map.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://c8j7ta2jcrhi0" path="res://scenes/camera.tscn" id="3_lnu2h"]
-[ext_resource type="PackedScene" uid="uid://bmf7s0nmkrhkp" path="res://scenes/one_way.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://b2fmxodhlcdul" path="res://scenes/objective.tscn" id="6_gee14"]
 [ext_resource type="PackedScene" uid="uid://p7ush3o8u1rg" path="res://scenes/in_game_ui.tscn" id="7_0tnpc"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ifnis"]
-size = Vector2(77, 469)
 
 [node name="Game" type="Node2D" unique_id=2046578871]
 
@@ -25,13 +21,6 @@ zoom = Vector2(2, 2)
 target = NodePath("../Player")
 look_ahead = 100.0
 look_speed = 10.0
-
-[node name="OneWay" parent="." unique_id=1464440946 instance=ExtResource("4_lbhrr")]
-position = Vector2(-11, 41)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OneWay" unique_id=733489701]
-position = Vector2(-535, -277)
-shape = SubResource("RectangleShape2D_ifnis")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1711606425]
 
