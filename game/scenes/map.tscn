@@ -1999,19 +1999,19 @@ sources/0 = SubResource("TileSetAtlasSource_0cso3")
 size = Vector2(681, 599)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj3h4"]
-size = Vector2(157, 67)
+size = Vector2(121, 30)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nopys"]
-size = Vector2(619, 576)
+size = Vector2(591, 541)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5g3sy"]
-size = Vector2(686, 735)
+size = Vector2(666, 717)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6ob85"]
-size = Vector2(306, 380)
+size = Vector2(268, 340)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rdlqv"]
-size = Vector2(384, 321)
+size = Vector2(359, 300)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ifnis"]
 size = Vector2(114, 163)
@@ -2431,23 +2431,23 @@ position = Vector2(-1272.5, 402.5)
 shape = SubResource("RectangleShape2D_jvymk")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="GrassDriving" unique_id=23118603]
-position = Vector2(-432.5, 896.5)
+position = Vector2(-433.5, 896)
 shape = SubResource("RectangleShape2D_uj3h4")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="GrassDriving" unique_id=100237328]
-position = Vector2(-2730.5, 1633)
+position = Vector2(-2744.5, 1650.5)
 shape = SubResource("RectangleShape2D_nopys")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="GrassDriving" unique_id=1729188145]
-position = Vector2(213, 1458.5)
+position = Vector2(223, 1467.5)
 shape = SubResource("RectangleShape2D_5g3sy")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="GrassDriving" unique_id=1216064248]
-position = Vector2(-2664, -1152)
+position = Vector2(-2683, -1172)
 shape = SubResource("RectangleShape2D_6ob85")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="GrassDriving" unique_id=1354158779]
-position = Vector2(-655, -814.5)
+position = Vector2(-655.5, -816)
 shape = SubResource("RectangleShape2D_rdlqv")
 
 [node name="OneWay" parent="." unique_id=1916971802 instance=ExtResource("2_paxxb")]
