@@ -9,6 +9,7 @@ extends Control
 @onready var objective_label: Label = $ObjectiveLabel
 @onready var game_over: Control = $GameOver
 @onready var button_sfx: AudioStreamPlayer2D = $ButtonSfx
+@onready var arrow_anchor: Control = $ArrowAnchor
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -26,11 +27,13 @@ func update_objective_label() -> void:
 	pass
 
 func hide_hud() -> void:
+	arrow_anchor.visible = false
 	timer_label.visible = false
 	pizza_rect.visible = false
 	objective_label.visible = false
 
 func show_hud() -> void:
+	arrow_anchor.visible = true
 	timer_label.visible = true
 	pizza_rect.visible = true
 	objective_label.visible = true
