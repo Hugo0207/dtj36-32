@@ -13,6 +13,8 @@ config_version=5
 config/name="game"
 run/main_scene="uid://ddyetqyxkhfn8"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/use_filter=false
+boot_splash/image="uid://bfbe7csupriic"
 config/icon="res://icon.svg"
 
 [autoload]
