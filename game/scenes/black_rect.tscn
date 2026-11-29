@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://fgyt4ymdcl36"]
 
-[ext_resource type="Script" uid="uid://cg3myjvxpk17m" path="res://scripts/black_rect.gd" id="1_heeqn"]
-
 [sub_resource type="Gradient" id="Gradient_iywne"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_rjua4"]
@@ -14,4 +12,3 @@ visible = false
 z_index = 7
 scale = Vector2(1057, 744)
 texture = SubResource("GradientTexture2D_rjua4")
-script = ExtResource("1_heeqn")

@@ -6,6 +6,91 @@
 [ext_resource type="PackedScene" uid="uid://fgyt4ymdcl36" path="res://scenes/black_rect.tscn" id="4_p57ef"]
 [ext_resource type="PackedScene" uid="uid://b2fmxodhlcdul" path="res://scenes/objective.tscn" id="6_gee14"]
 [ext_resource type="PackedScene" uid="uid://p7ush3o8u1rg" path="res://scenes/in_game_ui.tscn" id="7_0tnpc"]
+[ext_resource type="Script" uid="uid://cf0d2i7yd3kp8" path="res://scripts/catch_animation.gd" id="7_u5sy4"]
+
+[sub_resource type="Animation" id="Animation_gee14"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera/BlackRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:zoom")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_p57ef"]
+resource_name = "caught"
+length = 15.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera/BlackRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CatchAnimation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.01, 1.4333334, 10.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"pause_game"
+}, {
+"args": [],
+"method": &"reset_camera_offset"
+}, {
+"args": [],
+"method": &"reset_player_speed"
+}, {
+"args": [],
+"method": &"resume_game"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera:zoom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 10, 10.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(10, 10), Vector2(10, 10), Vector2(2, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u5sy4"]
+_data = {
+&"RESET": SubResource("Animation_gee14"),
+&"caught": SubResource("Animation_p57ef")
+}
 
 [node name="Game" type="Node2D" unique_id=2046578871]
 
@@ -17,6 +102,7 @@ position = Vector2(-690, 811)
 rotation = -1.5707964
 
 [node name="Camera" parent="." unique_id=1232356196 node_paths=PackedStringArray("target") instance=ExtResource("3_lnu2h")]
+process_mode = 3
 position = Vector2(52, 55)
 zoom = Vector2(2, 2)
 target = NodePath("../Player")
@@ -79,3 +165,10 @@ levels = Array[int]([0, 1])
 [node name="Objective3" parent="ObjectivesFolder" unique_id=306389009 instance=ExtResource("6_gee14")]
 position = Vector2(-1322, 792)
 levels = Array[int]([0, 1])
+
+[node name="CatchAnimation" type="AnimationPlayer" parent="." unique_id=715532000 node_paths=PackedStringArray("camera", "player")]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_u5sy4")
+script = ExtResource("7_u5sy4")
+camera = NodePath("../Camera")
+player = NodePath("../Player")

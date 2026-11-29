@@ -18,8 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Globals="*uid://dkt2770dpvhqe"
-LevelManager="*uid://bxb0uxdiuiw7i"
 GameManager="*uid://dl25fc8anx5w3"
+LevelManager="*uid://bxb0uxdiuiw7i"
 
 [display]
 

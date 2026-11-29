@@ -32,6 +32,7 @@ func catch_player() -> void:
 		return
 	enable = false
 	cooldown_timer.start()
+	print("One-way send player caught")
 	Globals.player_caught.emit(Globals.Law.ONE_WAY)
 
 func _on_cooldown_timeout() -> void:
