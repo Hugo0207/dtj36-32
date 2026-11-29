@@ -25,11 +25,13 @@ text = "The state has issued new laws, it is now a crime to:"
 
 [node name="LawList" type="Label" parent="Background" unique_id=1105687129]
 layout_mode = 0
-offset_left = 146.0
-offset_top = 109.0
-offset_right = 1047.0
-offset_bottom = 541.0
+offset_left = 374.0
+offset_top = 142.0
+offset_right = 782.0
+offset_bottom = 500.0
+theme_override_constants/line_spacing = 8
 theme_override_fonts/font = ExtResource("1_j674t")
+theme_override_font_sizes/font_size = 20
 
 [node name="Hint" type="Label" parent="Background" unique_id=84988993]
 layout_mode = 0
