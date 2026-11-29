@@ -1,6 +1,6 @@
 extends Area2D
 
-const DIRECTION: Vector2 = Vector2(0,1)
+const DIRECTION: Vector2 = Vector2(0,-1)
 const ANGLE: float = deg_to_rad(45)
 const COS_ANGLE: float = cos(ANGLE)
 
@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 	var overlapping_area = overlapping_areas[0]
 	var player: Player = overlapping_area.get_parent()
 	
-	if player.direction.dot(DIRECTION) < COS_ANGLE:
+	if player.direction.dot(DIRECTION) > COS_ANGLE:
 		catch_player()
 
 func catch_player() -> void:
