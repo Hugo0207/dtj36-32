@@ -172,7 +172,7 @@ outline_width = 1.0
 levels = Array[int]([0])
 
 [node name="Objective7" parent="ObjectivesFolder" unique_id=1721770668 instance=ExtResource("6_gee14")]
-position = Vector2(-659, -351)
+position = Vector2(-739, -388)
 outline_width = 1.0
 levels = Array[int]([0])
 
@@ -182,12 +182,12 @@ outline_width = 1.0
 levels = Array[int]([0, 1])
 
 [node name="Objective6" parent="ObjectivesFolder" unique_id=1013668787 instance=ExtResource("6_gee14")]
-position = Vector2(-2238, -74)
+position = Vector2(-2459, -85)
 outline_width = 1.0
 levels = Array[int]([0, 1])
 
 [node name="Objective3" parent="ObjectivesFolder" unique_id=306389009 instance=ExtResource("6_gee14")]
-position = Vector2(-1205, 1015)
+position = Vector2(-1178, 980)
 outline_width = 1.0
 levels = Array[int]([0, 1])
 

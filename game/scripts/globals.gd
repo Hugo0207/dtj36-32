@@ -15,11 +15,11 @@ signal lean_left
 
 const LAW_TEXTS := {
 	Law.HARD_WORK: "Be late for a pizza delivery.",
-	Law.ONE_WAY: "Take a one way street the wrong way.",
+	Law.ONE_WAY: "Take a one-way street the wrong way.",
 	Law.KLAXON: "Honking.",
 	Law.LEAN_LEFT: "Leaning to the left.",
 	Law.GRASS: "Driving on grass.",
-	Law.POLLUTION: "Driving.",
+	Law.POLLUTION: "Emitting gas.",
 }
 
 const LAW_NAMES := {

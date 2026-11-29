@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://0gsf7nw0dqri"]
 
-[ext_resource type="Texture2D" uid="uid://dgiv23ij5wwny" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="1_4xfga"]
-[ext_resource type="Texture2D" uid="uid://dtwmfya5pujp6" path="res://assets/Homemade/honk.png" id="2_gldc4"]
+[ext_resource type="Texture2D" uid="uid://dq7w3syhxx4oo" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="1_4xfga"]
+[ext_resource type="Texture2D" uid="uid://cw2ham52tblp8" path="res://assets/Homemade/honk.png" id="2_gldc4"]
 [ext_resource type="PackedScene" uid="uid://bmf7s0nmkrhkp" path="res://scenes/one_way.tscn" id="2_paxxb"]
 [ext_resource type="PackedScene" uid="uid://cocte2no6fre3" path="res://scenes/grass_driving.tscn" id="3_0cso3"]
 
@@ -1996,7 +1996,7 @@ texture = ExtResource("1_4xfga")
 sources/0 = SubResource("TileSetAtlasSource_0cso3")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jvymk"]
-size = Vector2(719, 632)
+size = Vector2(681, 599)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj3h4"]
 size = Vector2(157, 67)
@@ -2005,13 +2005,13 @@ size = Vector2(157, 67)
 size = Vector2(619, 576)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5g3sy"]
-size = Vector2(698, 767)
+size = Vector2(686, 735)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6ob85"]
 size = Vector2(306, 380)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rdlqv"]
-size = Vector2(412.625, 345.46484)
+size = Vector2(384, 321)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ifnis"]
 size = Vector2(114, 163)
@@ -2032,7 +2032,7 @@ size = Vector2(138, 159)
 size = Vector2(149, 132.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_54sr3"]
-size = Vector2(177, 132.5)
+size = Vector2(110, 132.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6pjl"]
 size = Vector2(153.5, 397.25)
@@ -2427,7 +2427,7 @@ tile_set = SubResource("TileSet_uj3h4")
 [node name="GrassDriving" parent="." unique_id=1464440946 instance=ExtResource("3_0cso3")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GrassDriving" unique_id=1725868115]
-position = Vector2(-1270.5, 402)
+position = Vector2(-1272.5, 402.5)
 shape = SubResource("RectangleShape2D_jvymk")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="GrassDriving" unique_id=23118603]
@@ -2439,7 +2439,7 @@ position = Vector2(-2730.5, 1633)
 shape = SubResource("RectangleShape2D_nopys")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="GrassDriving" unique_id=1729188145]
-position = Vector2(207, 1454.5)
+position = Vector2(213, 1458.5)
 shape = SubResource("RectangleShape2D_5g3sy")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="GrassDriving" unique_id=1216064248]
@@ -2447,7 +2447,7 @@ position = Vector2(-2664, -1152)
 shape = SubResource("RectangleShape2D_6ob85")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="GrassDriving" unique_id=1354158779]
-position = Vector2(-654.3125, -816.7324)
+position = Vector2(-655, -814.5)
 shape = SubResource("RectangleShape2D_rdlqv")
 
 [node name="OneWay" parent="." unique_id=1916971802 instance=ExtResource("2_paxxb")]
@@ -2492,7 +2492,7 @@ shape = SubResource("RectangleShape2D_tf62m")
 DIRECTION = Vector2(0, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OneWay7" unique_id=1834422094]
-position = Vector2(-2163.5, -284.25)
+position = Vector2(-2137, -284.25)
 shape = SubResource("RectangleShape2D_54sr3")
 
 [node name="OneWay8" parent="." unique_id=1738450361 instance=ExtResource("2_paxxb")]
