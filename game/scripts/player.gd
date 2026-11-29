@@ -16,18 +16,6 @@ extends CharacterBody2D
 
 var speed: float
 var direction: Vector2 = Vector2(-1, 0)
-
-func set_transport(transport: Globals.Transport) -> void:
-	transport = transport
-
-#func calculate_direction(tMean: Transport) -> Vector2:
-	#var direction
-	#match tMean:
-		#Transport.SCOOTER:
-			#return Input.get_vector("scooter_left", "scooter_right", "scooter_up", "scooter_down").normalized()
-		#Transport.BIKE:
-			#return Vector2(0, 0)
-	#return Vector2(0,0)
 	
 func changeAnimation(animName: String) -> void:
 	sprite.play(animName)

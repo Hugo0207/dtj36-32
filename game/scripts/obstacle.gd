@@ -20,7 +20,7 @@ func _ready() -> void:
 	anim_prefix = obstacle_name + str(randi_range(1,model_nb))
 	set_goal(end)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	direction = (goal - position).normalized()
 	velocity = direction * speed
 	move_and_slide()

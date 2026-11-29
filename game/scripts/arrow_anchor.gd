@@ -17,11 +17,10 @@ func is_on_screen(world_pos : Vector2) -> bool:
 	return get_viewport_rect().has_point(screen_pos)
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	character = GameManager.player
 	
 	var edge_gap: float = 80.0
-	var screen_pos = character.get_global_transform_with_canvas().origin
 	var objective_pos := LevelManager.todo_list[0].global_position
 	var objective_screen := get_viewport().get_canvas_transform() * objective_pos
 	var screen_size := get_viewport_rect().size

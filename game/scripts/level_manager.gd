@@ -59,7 +59,7 @@ func pick_objectives(possible_objectives: Array[Objective]) -> void:
 	todo_list[0].set_active(true)
 	todo_list[0].objective_completed.connect(_on_objective_completed, CONNECT_ONE_SHOT)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	timer_update.emit(ceili(timer.time_left))
 	
 func _on_objective_completed() -> void:
@@ -85,7 +85,7 @@ func _on_left_lean() -> void:
 		return
 	Globals.player_caught.emit(Globals.Law.LEAN_LEFT)
 	
-func _on_player_caught(law: Globals.Law) -> void:
+func _on_player_caught(_law: Globals.Law) -> void:
 	Globals.player_caught.disconnect(_on_player_caught)
 	timer.paused = true
 	police_siren.play()

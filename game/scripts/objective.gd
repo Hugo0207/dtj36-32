@@ -24,7 +24,6 @@ func set_active(active: bool) -> void:
 	client.set_instance_shader_parameter("width", outline_width if active else 0.0)
 	
 func _on_player_entered(area: Area2D) -> void:
-	var player = area.get_parent() as Player
 	if area.name == "HitBox" && is_active == true:
 		objective_completed.emit()
 		reward.play()
