@@ -2310,7 +2310,10 @@ size = Vector2(67, 569)
 size = Vector2(67, 569)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r2y85"]
-size = Vector2(193.3125, 187)
+size = Vector2(193.3125, 193.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dp2xw"]
+size = Vector2(111.65625, 192)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w5y4v"]
 size = Vector2(112, 168)
@@ -2650,6 +2653,22 @@ shape = SubResource("RectangleShape2D_f4upa")
 
 [node name="CollisionShape2D155" type="CollisionShape2D" parent="Buildings/StaticBody2D19" unique_id=752880924]
 position = Vector2(229, -167)
+shape = SubResource("RectangleShape2D_f4upa")
+
+[node name="CollisionShape2D166" type="CollisionShape2D" parent="Buildings/StaticBody2D19" unique_id=1217975024]
+position = Vector2(249, -198)
+shape = SubResource("RectangleShape2D_f4upa")
+
+[node name="CollisionShape2D167" type="CollisionShape2D" parent="Buildings/StaticBody2D19" unique_id=797189845]
+position = Vector2(41, -215)
+shape = SubResource("RectangleShape2D_f4upa")
+
+[node name="CollisionShape2D168" type="CollisionShape2D" parent="Buildings/StaticBody2D19" unique_id=182584186]
+position = Vector2(-55, -217)
+shape = SubResource("RectangleShape2D_f4upa")
+
+[node name="CollisionShape2D169" type="CollisionShape2D" parent="Buildings/StaticBody2D19" unique_id=186783646]
+position = Vector2(345, -199)
 shape = SubResource("RectangleShape2D_f4upa")
 
 [node name="CollisionShape2D156" type="CollisionShape2D" parent="Buildings/StaticBody2D19" unique_id=715899741]
@@ -3502,6 +3521,14 @@ shape = SubResource("RectangleShape2D_v5efx")
 position = Vector2(-2083, -488)
 shape = SubResource("RectangleShape2D_v5efx")
 
+[node name="CollisionShape2D49" type="CollisionShape2D" parent="Buildings/StaticBody2D34" unique_id=1350298259]
+position = Vector2(-2215, -359)
+shape = SubResource("RectangleShape2D_v5efx")
+
+[node name="CollisionShape2D50" type="CollisionShape2D" parent="Buildings/StaticBody2D34" unique_id=1886354092]
+position = Vector2(-2103, -358)
+shape = SubResource("RectangleShape2D_v5efx")
+
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="Buildings/StaticBody2D34" unique_id=2097227240]
 position = Vector2(-2691, -506.625)
 shape = SubResource("RectangleShape2D_c5a8o")
@@ -3688,8 +3715,12 @@ shape = SubResource("RectangleShape2D_nc68e")
 [node name="StaticBody2D39" type="StaticBody2D" parent="Buildings" unique_id=693910390]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Buildings/StaticBody2D39" unique_id=503521000]
-position = Vector2(-1244.6563, -734)
+position = Vector2(-1244.6563, -737.25)
 shape = SubResource("RectangleShape2D_r2y85")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Buildings/StaticBody2D39" unique_id=1096039252]
+position = Vector2(-1063.8281, -737)
+shape = SubResource("RectangleShape2D_dp2xw")
 
 [node name="StaticBody2D35" type="StaticBody2D" parent="Buildings" unique_id=558657979]
 
@@ -3845,6 +3876,14 @@ shape = SubResource("RectangleShape2D_eyp27")
 position = Vector2(-868, -647)
 shape = SubResource("RectangleShape2D_eyp27")
 
+[node name="CollisionShape2D40" type="CollisionShape2D" parent="Buildings/StaticBody2D16" unique_id=1011799289]
+position = Vector2(-1079, -472)
+shape = SubResource("RectangleShape2D_eyp27")
+
+[node name="CollisionShape2D41" type="CollisionShape2D" parent="Buildings/StaticBody2D16" unique_id=294811542]
+position = Vector2(-1175, -471)
+shape = SubResource("RectangleShape2D_eyp27")
+
 [node name="CollisionShape2D23" type="CollisionShape2D" parent="Buildings/StaticBody2D16" unique_id=1181848630]
 position = Vector2(-1001, -695)
 shape = SubResource("RectangleShape2D_eyp27")
@@ -3911,6 +3950,10 @@ shape = SubResource("RectangleShape2D_wo4p6")
 
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="Buildings/StaticBody2D16" unique_id=48191652]
 position = Vector2(-664, -871)
+shape = SubResource("RectangleShape2D_eyp27")
+
+[node name="CollisionShape2D39" type="CollisionShape2D" parent="Buildings/StaticBody2D16" unique_id=549586122]
+position = Vector2(-600, -855)
 shape = SubResource("RectangleShape2D_eyp27")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Buildings/StaticBody2D16" unique_id=335563332]
