@@ -14,8 +14,8 @@ signal level_started(level_data: LevelData)
 
 
 const LAW_TEXTS := {
-		Law.HARD_WORK: "Being late for pizza delivery: death",
-		Law.ONE_WAY: "Taking a street the wrong way: death",
+		Law.HARD_WORK: "Be late for a pizza delivery. Will be punished by death.",
+		Law.ONE_WAY: "Take a one way street the wrong way.",
 }
 
 var level_datas: Array[LevelData] = [
