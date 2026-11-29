@@ -29,6 +29,7 @@ offset_left = 146.0
 offset_top = 109.0
 offset_right = 1047.0
 offset_bottom = 541.0
+theme_override_fonts/font = ExtResource("1_j674t")
 
 [node name="Hint" type="Label" parent="Background" unique_id=84988993]
 layout_mode = 0
@@ -37,4 +38,4 @@ offset_top = 543.0
 offset_right = 690.0
 offset_bottom = 567.0
 theme_override_fonts/font = ExtResource("1_j674t")
-text = "Press any key to continue"
+text = "Press E to continue"
