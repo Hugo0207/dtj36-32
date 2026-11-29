@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://0gsf7nw0dqri"]
 
-[ext_resource type="Texture2D" uid="uid://dspgul60xoavl" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="1_4xfga"]
-[ext_resource type="Texture2D" uid="uid://cw2ham52tblp8" path="res://assets/Homemade/honk.png" id="2_gldc4"]
+[ext_resource type="Texture2D" uid="uid://dgiv23ij5wwny" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="1_4xfga"]
+[ext_resource type="Texture2D" uid="uid://dtwmfya5pujp6" path="res://assets/Homemade/honk.png" id="2_gldc4"]
 [ext_resource type="PackedScene" uid="uid://bmf7s0nmkrhkp" path="res://scenes/one_way.tscn" id="2_paxxb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_paxxb"]
@@ -2617,10 +2617,6 @@ shape = SubResource("RectangleShape2D_f4upa")
 
 [node name="CollisionShape2D34" type="CollisionShape2D" parent="Buildings/StaticBody2D19" unique_id=889804786]
 position = Vector2(-651, 871)
-shape = SubResource("RectangleShape2D_f4upa")
-
-[node name="CollisionShape2D35" type="CollisionShape2D" parent="Buildings/StaticBody2D19" unique_id=1082053300]
-position = Vector2(-776, 728)
 shape = SubResource("RectangleShape2D_f4upa")
 
 [node name="CollisionShape2D36" type="CollisionShape2D" parent="Buildings/StaticBody2D19" unique_id=1333858009]
