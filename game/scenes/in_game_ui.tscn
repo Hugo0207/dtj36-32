@@ -68,6 +68,3 @@ horizontal_alignment = 1
 
 [node name="ArrowAnchor" parent="." unique_id=578405993 instance=ExtResource("2_fnge6")]
 layout_mode = 0
-edge_gap = 10.0
-orbit = 400.0
-rot_speed = 5.0

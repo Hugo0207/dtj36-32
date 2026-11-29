@@ -7,6 +7,7 @@ extends Control
  
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	arrow.play() 
 	arrow.position = Vector2.ZERO
 
@@ -17,12 +18,12 @@ func is_on_screen(world_pos : Vector2) -> bool:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
-	character = GameManager.player
-	if LevelManager.todo_list.is_empty():
+		
+	if LevelManager.todo_list.is_empty() or get_tree().paused:
 		visible = false
 		return
-	
+		
+	character = GameManager.player
 	visible = true
 	
 	var edge_gap: float = 80.0
