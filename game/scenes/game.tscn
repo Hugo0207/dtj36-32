@@ -3,26 +3,91 @@
 [ext_resource type="PackedScene" uid="uid://casgcs7q8ujxx" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://0gsf7nw0dqri" path="res://scenes/map.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://c8j7ta2jcrhi0" path="res://scenes/camera.tscn" id="3_lnu2h"]
-[ext_resource type="PackedScene" uid="uid://bmf7s0nmkrhkp" path="res://scenes/one_way.tscn" id="4_lbhrr"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ifnis"]
-size = Vector2(77, 469)
+[ext_resource type="PackedScene" uid="uid://fgyt4ymdcl36" path="res://scenes/black_rect.tscn" id="4_p57ef"]
+[ext_resource type="PackedScene" uid="uid://b2fmxodhlcdul" path="res://scenes/objective.tscn" id="6_gee14"]
+[ext_resource type="PackedScene" uid="uid://p7ush3o8u1rg" path="res://scenes/in_game_ui.tscn" id="7_0tnpc"]
 
 [node name="Game" type="Node2D" unique_id=2046578871]
 
-[node name="Player" parent="." unique_id=30217294 instance=ExtResource("1_uwrxv")]
-z_index = 1
+[node name="Map" parent="." unique_id=791129302 instance=ExtResource("2_yqjtg")]
 
-[node name="Map2" parent="." unique_id=791129302 instance=ExtResource("2_yqjtg")]
+[node name="Player" parent="." unique_id=30217294 instance=ExtResource("1_uwrxv")]
+z_index = 10
+position = Vector2(-690, 811)
+rotation = -1.5707964
 
 [node name="Camera" parent="." unique_id=1232356196 node_paths=PackedStringArray("target") instance=ExtResource("3_lnu2h")]
+position = Vector2(52, 55)
 zoom = Vector2(2, 2)
 target = NodePath("../Player")
 look_ahead = 100.0
-look_speed = 10.0
+look_speed = 2.5
 
-[node name="OneWay" parent="." unique_id=1464440946 instance=ExtResource("4_lbhrr")]
+[node name="BlackRect" parent="Camera" unique_id=734568198 instance=ExtResource("4_p57ef")]
+position = Vector2(-579, -425.00003)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OneWay" unique_id=733489701]
-position = Vector2(-535, -277)
-shape = SubResource("RectangleShape2D_ifnis")
+[node name="UI" type="CanvasLayer" parent="." unique_id=1711606425]
+
+[node name="InGameUi" parent="UI" unique_id=571833889 instance=ExtResource("7_0tnpc")]
+
+[node name="ObjectivesFolder" type="Node" parent="." unique_id=653173474]
+
+[node name="Objective" parent="ObjectivesFolder" unique_id=633430850 instance=ExtResource("6_gee14")]
+position = Vector2(-1219, 838)
+outline_width = 1.0
+levels = Array[int]([1])
+
+[node name="Objective2" parent="ObjectivesFolder" unique_id=1735191056 instance=ExtResource("6_gee14")]
+position = Vector2(-1122, 849)
+outline_width = 1.0
+levels = Array[int]([1, 2])
+
+[node name="Objective9" parent="ObjectivesFolder" unique_id=1669898757 instance=ExtResource("6_gee14")]
+position = Vector2(-1121, 925)
+outline_width = 1.0
+levels = Array[int]([1, 2])
+
+[node name="Objective11" parent="ObjectivesFolder" unique_id=1162017080 instance=ExtResource("6_gee14")]
+position = Vector2(-990, 811)
+outline_width = 1.0
+levels = Array[int]([2])
+
+[node name="Objective12" parent="ObjectivesFolder" unique_id=1256752975 instance=ExtResource("6_gee14")]
+position = Vector2(-992, 878)
+outline_width = 1.0
+levels = Array[int]([2])
+
+[node name="Objective10" parent="ObjectivesFolder" unique_id=1878116251 instance=ExtResource("6_gee14")]
+position = Vector2(-1125, 781)
+outline_width = 1.0
+levels = Array[int]([1, 2])
+
+[node name="Objective4" parent="ObjectivesFolder" unique_id=1038586233 instance=ExtResource("6_gee14")]
+position = Vector2(-1450, 853)
+outline_width = 1.0
+levels = Array[int]([0])
+
+[node name="Objective5" parent="ObjectivesFolder" unique_id=834431679 instance=ExtResource("6_gee14")]
+position = Vector2(-1448, 903)
+outline_width = 1.0
+levels = Array[int]([0])
+
+[node name="Objective7" parent="ObjectivesFolder" unique_id=1721770668 instance=ExtResource("6_gee14")]
+position = Vector2(-1454, 797)
+outline_width = 1.0
+levels = Array[int]([0])
+
+[node name="Objective8" parent="ObjectivesFolder" unique_id=1814691726 instance=ExtResource("6_gee14")]
+position = Vector2(-1324, 849)
+outline_width = 1.0
+levels = Array[int]([0, 1])
+
+[node name="Objective6" parent="ObjectivesFolder" unique_id=1013668787 instance=ExtResource("6_gee14")]
+position = Vector2(-1328, 922)
+outline_width = 1.0
+levels = Array[int]([0, 1])
+
+[node name="Objective3" parent="ObjectivesFolder" unique_id=306389009 instance=ExtResource("6_gee14")]
+position = Vector2(-1322, 792)
+outline_width = 1.0
+levels = Array[int]([0, 1])

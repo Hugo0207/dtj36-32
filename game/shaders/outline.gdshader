@@ -2,10 +2,10 @@ shader_type canvas_item;
 
 instance uniform vec4 color : source_color = vec4(1.0);
 instance uniform float width : hint_range(0, 10) = 1.0;
-instance uniform int pattern : hint_range(0, 2) = 0; // diamond, circle, square
-instance uniform bool inside = false;
-instance uniform bool add_margins = true; // only useful when inside is false
-instance uniform vec2 number_of_images = vec2(1.0); // number of horizontal and vertical images in the sprite sheet
+uniform int pattern : hint_range(0, 2) = 0; // diamond, circle, square
+uniform bool inside = false;
+uniform bool add_margins = true; // only useful when inside is false
+uniform vec2 number_of_images = vec2(1.0); // number of horizontal and vertical images in the sprite sheet
 
 varying flat vec4 modulate;
 

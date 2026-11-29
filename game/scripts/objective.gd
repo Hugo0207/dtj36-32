@@ -7,6 +7,7 @@ signal objective_completed
 
 @export var outline_color: Color
 @export_range(0,10) var outline_width: float
+@export var levels: Array[int] = []
 
 var is_active := false
 
@@ -14,6 +15,8 @@ var is_active := false
 func _ready() -> void:
 	client.set_instance_shader_parameter("color",outline_color)
 	client.set_instance_shader_parameter("width",0.0)
+	client.play("Idle"+str(randi_range(1,6)))
+	
 
 func set_active(active: bool) -> void:
 	is_active = active

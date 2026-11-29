@@ -3,6 +3,16 @@ extends Node
 enum Transport {SCOOTER, BIKE}
 enum Law {HARD_WORK, ONE_WAY}
 
+func get_law_name(law: Globals.Law) -> String:
+	return Globals.Law.keys()[law]
+
 signal player_caught(law: Law)
 signal level_completed
 signal game_over(law: Law)
+signal game_completed
+
+var level_datas: Array[LevelData] = [
+	LevelData.new(120.0,0,2,2,Vector2(-690.0,811.0)), 
+	LevelData.new(120.0,1,3,2,Vector2(-690.0,811.0)), 
+	LevelData.new(90.0,2,3,2,Vector2(-690.0,811.0)), 
+]

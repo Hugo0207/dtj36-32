@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://casgcs7q8ujxx" path="res://scenes/player.tscn" id="1_nc4uc"]
 [ext_resource type="PackedScene" uid="uid://0gsf7nw0dqri" path="res://scenes/map.tscn" id="2_vsnuw"]
 [ext_resource type="PackedScene" uid="uid://c8j7ta2jcrhi0" path="res://scenes/camera.tscn" id="3_d7u7u"]
-[ext_resource type="PackedScene" uid="uid://bxb0uxdiuiw7i" path="res://scenes/objective_manager.tscn" id="4_ka1ne"]
+[ext_resource type="PackedScene" uid="uid://bxb0uxdiuiw7i" path="res://scenes/level_manager.tscn" id="4_ka1ne"]
 [ext_resource type="PackedScene" uid="uid://b2fmxodhlcdul" path="res://scenes/objective.tscn" id="5_huhre"]
 [ext_resource type="PackedScene" uid="uid://p7ush3o8u1rg" path="res://scenes/in_game_ui.tscn" id="6_vsnuw"]
 
@@ -21,19 +21,56 @@ target = NodePath("../Player")
 look_ahead = 100.0
 look_speed = 10.0
 
-[node name="ObjectiveManager" parent="." unique_id=1844823343 node_paths=PackedStringArray("possible_objectives") instance=ExtResource("4_ka1ne")]
+[node name="ObjectiveManager" parent="." unique_id=1844823343 instance=ExtResource("4_ka1ne")]
 unique_name_in_owner = true
-time_to_complete = 90.0
-possible_objectives = [NodePath("Objective"), NodePath("Objective2"), NodePath("Objective3")]
 
 [node name="Objective" parent="ObjectiveManager" unique_id=633430850 instance=ExtResource("5_huhre")]
-position = Vector2(-256, -21)
+position = Vector2(-709, 15)
+levels = Array[int]([1])
 
-[node name="Objective2" parent="ObjectiveManager" unique_id=749761726 instance=ExtResource("5_huhre")]
-position = Vector2(-223, 157)
+[node name="Objective2" parent="ObjectiveManager" unique_id=1577818483 instance=ExtResource("5_huhre")]
+position = Vector2(-608, 15)
+levels = Array[int]([1, 2])
+
+[node name="Objective9" parent="ObjectiveManager" unique_id=1910739868 instance=ExtResource("5_huhre")]
+position = Vector2(-607, 91)
+levels = Array[int]([1, 2])
+
+[node name="Objective11" parent="ObjectiveManager" unique_id=1695037789 instance=ExtResource("5_huhre")]
+position = Vector2(-476, -23)
+levels = Array[int]([2])
+
+[node name="Objective12" parent="ObjectiveManager" unique_id=81899880 instance=ExtResource("5_huhre")]
+position = Vector2(-478, 44)
+levels = Array[int]([2])
+
+[node name="Objective10" parent="ObjectiveManager" unique_id=758592550 instance=ExtResource("5_huhre")]
+position = Vector2(-611, -53)
+levels = Array[int]([1, 2])
+
+[node name="Objective4" parent="ObjectiveManager" unique_id=607637800 instance=ExtResource("5_huhre")]
+position = Vector2(-936, 19)
+levels = Array[int]([0])
+
+[node name="Objective5" parent="ObjectiveManager" unique_id=1269337397 instance=ExtResource("5_huhre")]
+position = Vector2(-934, 69)
+levels = Array[int]([0])
+
+[node name="Objective7" parent="ObjectiveManager" unique_id=109161795 instance=ExtResource("5_huhre")]
+position = Vector2(-940, -37)
+levels = Array[int]([0])
+
+[node name="Objective8" parent="ObjectiveManager" unique_id=1596412391 instance=ExtResource("5_huhre")]
+position = Vector2(-810, 15)
+levels = Array[int]([0, 1])
+
+[node name="Objective6" parent="ObjectiveManager" unique_id=470158161 instance=ExtResource("5_huhre")]
+position = Vector2(-814, 88)
+levels = Array[int]([0, 1])
 
 [node name="Objective3" parent="ObjectiveManager" unique_id=2042867471 instance=ExtResource("5_huhre")]
-position = Vector2(-520, -18)
+position = Vector2(-808, -42)
+levels = Array[int]([0, 1])
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2011582395]
 
