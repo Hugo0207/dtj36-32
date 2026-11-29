@@ -16,19 +16,20 @@ color = Color(0.101960786, 0.101960786, 0.101960786, 1)
 
 [node name="Title" type="Label" parent="Background" unique_id=2088411514]
 layout_mode = 0
-offset_left = 383.0
-offset_top = 71.0
-offset_right = 774.0
-offset_bottom = 94.0
+offset_left = 119.0
+offset_top = 85.0
+offset_right = 1027.0
+offset_bottom = 139.0
 theme_override_fonts/font = ExtResource("1_j674t")
+theme_override_font_sizes/font_size = 37
 text = "The state has issued new laws, it is now a crime to:"
 
 [node name="LawList" type="Label" parent="Background" unique_id=1105687129]
 layout_mode = 0
 offset_left = 374.0
-offset_top = 142.0
+offset_top = 182.0
 offset_right = 782.0
-offset_bottom = 500.0
+offset_bottom = 481.0
 theme_override_constants/line_spacing = 8
 theme_override_fonts/font = ExtResource("1_j674t")
 theme_override_font_sizes/font_size = 20
@@ -40,4 +41,5 @@ offset_top = 543.0
 offset_right = 690.0
 offset_bottom = 567.0
 theme_override_fonts/font = ExtResource("1_j674t")
+theme_override_font_sizes/font_size = 18
 text = "Press E to continue"
