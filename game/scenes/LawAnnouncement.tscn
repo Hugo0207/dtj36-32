@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ccau0dw3v5315"]
+
+[ext_resource type="FontFile" uid="uid://csllmtiabhpco" path="res://assets/font/Quantico-Bold.ttf" id="1_j674t"]
+[ext_resource type="Script" uid="uid://bmlwgbwybfhks" path="res://scripts/law_announcement.gd" id="1_tychp"]
+
+[node name="LawAnnouncement" type="Control" unique_id=1184498025]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_tychp")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1217635254]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 648.0
+color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+
+[node name="Title" type="Label" parent="Background" unique_id=2088411514]
+layout_mode = 0
+offset_left = 383.0
+offset_top = 71.0
+offset_right = 774.0
+offset_bottom = 94.0
+theme_override_fonts/font = ExtResource("1_j674t")
+text = "The state has issued new laws, it is now a crime to:"
+
+[node name="LawList" type="Label" parent="Background" unique_id=1105687129]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 109.0
+offset_right = 1047.0
+offset_bottom = 541.0
+
+[node name="Hint" type="Label" parent="Background" unique_id=84988993]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 543.0
+offset_right = 690.0
+offset_bottom = 567.0
+theme_override_fonts/font = ExtResource("1_j674t")
+text = "Press any key to continue"
