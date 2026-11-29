@@ -132,12 +132,12 @@ position = Vector2(-579, -425.00003)
 [node name="ObjectivesFolder" type="Node" parent="." unique_id=653173474]
 
 [node name="Objective" parent="ObjectivesFolder" unique_id=633430850 instance=ExtResource("6_gee14")]
-position = Vector2(-1504, 194)
+position = Vector2(-1485, 79)
 outline_width = 1.0
 levels = Array[int]([1])
 
 [node name="Objective2" parent="ObjectivesFolder" unique_id=1735191056 instance=ExtResource("6_gee14")]
-position = Vector2(-206, 1739)
+position = Vector2(-284, 1738)
 outline_width = 1.0
 levels = Array[int]([1, 2])
 
