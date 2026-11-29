@@ -5,4 +5,5 @@ extends Node2D
 func _ready() -> void:
 	if Globals.level_datas.is_empty():
 		print("ERROR: EMPTY LEVEL DATAS")
+	GameManager.current_level = 0
 	LevelManager.start_level(Globals.level_datas[0], false)
