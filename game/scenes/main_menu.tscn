@@ -174,7 +174,7 @@ theme_override_fonts/font = ExtResource("4_wu84c")
 theme_override_font_sizes/font_size = 42
 text = "ACCELERATE: W
 BRAKE: S
-TURN: O/P
+TURN: A/D
 HONK: K"
 
 [node name="ButtonBack" type="Button" parent="HelpScene/VBoxContainer" unique_id=883426916]

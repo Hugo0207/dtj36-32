@@ -16,18 +16,6 @@ extends CharacterBody2D
 
 var speed: float
 var direction: Vector2 = Vector2(-1, 0)
-
-func set_transport(transport: Globals.Transport) -> void:
-	transport = transport
-
-#func calculate_direction(tMean: Transport) -> Vector2:
-	#var direction
-	#match tMean:
-		#Transport.SCOOTER:
-			#return Input.get_vector("scooter_left", "scooter_right", "scooter_up", "scooter_down").normalized()
-		#Transport.BIKE:
-			#return Vector2(0, 0)
-	#return Vector2(0,0)
 	
 func changeAnimation(animName: String) -> void:
 	sprite.play(animName)
@@ -46,6 +34,10 @@ func _physics_process(delta: float) -> void:
 		if !(klaxon.playing):
 			klaxon.play()
 		Globals.klaxon.emit()
+	
+	if Input.is_action_just_pressed("scooter_up") and Globals.Law.POLLUTION in LevelManager.level_data.laws:
+		await get_tree().create_timer(0.5).timeout
+		Globals.player_caught.emit(Globals.Law.POLLUTION)
 	
 	var tangential_acceleration: float
 	if tangential_input > 0.0:
