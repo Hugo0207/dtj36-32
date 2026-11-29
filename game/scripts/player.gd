@@ -31,6 +31,9 @@ func set_transport(transport: Globals.Transport) -> void:
 func changeAnimation(animName: String) -> void:
 	sprite.play(animName)
 
+func _ready() -> void:
+	GameManager.player = self
+
 func _physics_process(delta: float) -> void:
 	var tangential_input: float = Input.get_axis("scooter_down", "scooter_up")
 	var normal_input: float = Input.get_axis("scooter_left", "scooter_right")

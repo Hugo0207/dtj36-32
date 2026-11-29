@@ -7,6 +7,7 @@ signal objective_completed
 
 @export var outline_color: Color
 @export_range(0,10) var outline_width: float
+@export var levels: Array[int] = []
 
 var is_active := false
 

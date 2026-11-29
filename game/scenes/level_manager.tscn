@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bxb0uxdiuiw7i"]
 
-[ext_resource type="Script" uid="uid://cmhwjsp5o64uh" path="res://scripts/objective_manager.gd" id="1_hn1jf"]
+[ext_resource type="Script" uid="uid://cmhwjsp5o64uh" path="res://scripts/level_manager.gd" id="1_06fa7"]
 
 [node name="ObjectiveManager" type="Node" unique_id=1844823343]
-script = ExtResource("1_hn1jf")
+script = ExtResource("1_06fa7")
 
 [node name="ObjectiveTimer" type="Timer" parent="." unique_id=717152802]
 process_callback = 0
