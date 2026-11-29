@@ -3,8 +3,6 @@ extends Control
 @onready var law_names: Label = $Background/HBox/LawNames
 @onready var law_texts: Label = $Background/HBox/LawTexts
 @onready var law_sound: AudioStreamPlayer = $LawSound
-@onready var vbox_law: VBoxContainer = $Background/HBox/VBoxLaw
-@onready var vbox_desc: VBoxContainer = $Background/HBox/VBoxDescription
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 
 func _ready() -> void:

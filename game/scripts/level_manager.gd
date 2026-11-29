@@ -6,7 +6,6 @@ signal objective_update()
 @onready var timer: Timer = $ObjectiveTimer
 @onready var police_siren: AudioStreamPlayer = $PoliceSiren
 @onready var game_over_sound: AudioStreamPlayer = $GameOverSound
-@onready var decree: AudioStreamPlayer = $Decree
 
 var level_data: LevelData
 
@@ -16,10 +15,10 @@ var todo_list: Array[Objective]
 func _ready() -> void:
 	Globals.player_caught.connect(_on_player_caught)
 	Globals.klaxon.connect(_on_klaxon)
-	Globals.level_started.connect(_on_level_started)
 	Globals.lean_left.connect(_on_left_lean)
 	
 func start_level(in_level_data: LevelData, in_teleport_player: bool) -> void:
+	Globals.player_caught.connect(_on_player_caught)
 	level_data = in_level_data
 	if in_teleport_player:
 		GameManager.player.position = level_data.spawn_point
@@ -30,6 +29,7 @@ func start_level(in_level_data: LevelData, in_teleport_player: bool) -> void:
 	pick_objectives(find_possible_objectives())
 	Globals.level_started.emit(level_data)
 	objective_update.emit()
+	timer.paused = false
 	timer.start(level_data.time_to_complete)
 
 func find_possible_objectives() -> Array[Objective]:
@@ -87,9 +87,9 @@ func _on_left_lean() -> void:
 	Globals.player_caught.emit(Globals.Law.LEAN_LEFT)
 	
 func _on_player_caught(law: Globals.Law) -> void:
-	timer.stop()
-	if police_siren.finished:
-		police_siren.play()
+	Globals.player_caught.disconnect(_on_player_caught)
+	timer.paused = true
+	police_siren.play()
 
-func _on_level_started(_level_data: LevelData) -> void:
+func stop_siren() -> void:
 	police_siren.stop()

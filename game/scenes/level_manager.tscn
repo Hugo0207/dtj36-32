@@ -13,6 +13,7 @@ one_shot = true
 
 [node name="PoliceSiren" type="AudioStreamPlayer" parent="." unique_id=865512285]
 stream = ExtResource("2_5eglo")
+volume_db = -2.0
 
 [node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=1140828485]
 stream = ExtResource("3_2yrkd")

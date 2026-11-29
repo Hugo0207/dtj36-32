@@ -51,11 +51,13 @@ func load_game_scene(path: String) -> void:
 	get_tree().change_scene_to_file(path)
 	
 func _on_retry_button_pressed() -> void:
+	LevelManager.stop_siren()
 	button_sfx.play()
 	await button_sfx.finished
 	load_game_scene("res://scenes/game.tscn")
 
 func _on_main_menu_button_pressed() -> void:
+	LevelManager.stop_siren()
 	button_sfx.play()
 	await button_sfx.finished
 	load_game_scene("res://scenes/main_menu.tscn")
