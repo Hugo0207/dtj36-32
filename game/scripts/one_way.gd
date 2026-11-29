@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 		catch_player()
 
 func catch_player() -> void:
-	if not enable:
+	if not enable or Globals.Law.ONE_WAY not in LevelManager.level_data.laws:
 		return
 	enable = false
 	cooldown_timer.start()
