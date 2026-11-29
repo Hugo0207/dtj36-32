@@ -12,8 +12,14 @@ signal game_over(law: Law)
 signal game_completed
 signal level_started(level_data: LevelData)
 
+
+const LAW_TEXTS := {
+		Law.HARD_WORK: "Being late for pizza delivery: death",
+		Law.ONE_WAY: "Taking a street the wrong way: death",
+}
+
 var level_datas: Array[LevelData] = [
-	LevelData.new(120.0,0,2,2,Vector2(-690.0,811.0)), 
-	LevelData.new(120.0,1,3,2,Vector2(-690.0,811.0)), 
+	LevelData.new(120.0,0,2,2,Vector2(-690.0,811.0), [Law.HARD_WORK]), 
+	LevelData.new(120.0,1,3,2,Vector2(-690.0,811.0), [Law.HARD_WORK, Law.ONE_WAY]), 
 	LevelData.new(90.0,2,3,2,Vector2(-690.0,811.0)), 
 ]
