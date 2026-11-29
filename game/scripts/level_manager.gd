@@ -18,7 +18,6 @@ func _ready() -> void:
 	Globals.lean_left.connect(_on_left_lean)
 	
 func start_level(in_level_data: LevelData, in_teleport_player: bool) -> void:
-	Globals.player_caught.connect(_on_player_caught)
 	level_data = in_level_data
 	if in_teleport_player:
 		GameManager.player.position = level_data.spawn_point
