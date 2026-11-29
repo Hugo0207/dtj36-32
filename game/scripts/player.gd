@@ -15,7 +15,7 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $Sprite
 
 var speed: float
-var direction: Vector2 = Vector2(1, 0)
+var direction: Vector2 = Vector2(-1, 0)
 
 func set_transport(transport: Globals.Transport) -> void:
 	transport = transport
