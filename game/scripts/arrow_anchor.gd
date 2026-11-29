@@ -18,13 +18,7 @@ func is_on_screen(world_pos : Vector2) -> bool:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-		
-	if LevelManager.todo_list.is_empty() or get_tree().paused:
-		visible = false
-		return
-		
 	character = GameManager.player
-	visible = true
 	
 	var edge_gap: float = 80.0
 	var screen_pos = character.get_global_transform_with_canvas().origin
