@@ -17,6 +17,7 @@ func _ready() -> void:
 	Globals.player_caught.connect(_on_player_caught)
 	Globals.klaxon.connect(_on_klaxon)
 	Globals.level_started.connect(_on_level_started)
+	Globals.lean_left.connect(_on_left_lean)
 	
 func start_level(in_level_data: LevelData, in_teleport_player: bool) -> void:
 	level_data = in_level_data
@@ -79,6 +80,11 @@ func _on_klaxon() -> void:
 	if Globals.Law.KLAXON not in LevelManager.level_data.laws:
 		return
 	Globals.player_caught.emit(Globals.Law.KLAXON)
+	
+func _on_left_lean() -> void:
+	if Globals.Law.LEAN_LEFT not in LevelManager.level_data.laws:
+		return
+	Globals.player_caught.emit(Globals.Law.LEAN_LEFT)
 	
 func _on_player_caught(law: Globals.Law) -> void:
 	timer.stop()
