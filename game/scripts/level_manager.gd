@@ -16,6 +16,7 @@ var todo_list: Array[Objective]
 func _ready() -> void:
 	Globals.player_caught.connect(_on_player_caught)
 	Globals.klaxon.connect(_on_klaxon)
+	Globals.level_started.connect(_on_level_started)
 	
 func start_level(in_level_data: LevelData, in_teleport_player: bool) -> void:
 	level_data = in_level_data
@@ -83,3 +84,6 @@ func _on_player_caught(law: Globals.Law) -> void:
 	timer.stop()
 	if police_siren.finished:
 		police_siren.play()
+
+func _on_level_started(_level_data: LevelData) -> void:
+	police_siren.stop()
