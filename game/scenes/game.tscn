@@ -10,9 +10,9 @@
 [ext_resource type="Script" uid="uid://cf0d2i7yd3kp8" path="res://scripts/catch_animation.gd" id="7_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://cbxnales4ywyv" path="res://scenes/car.tscn" id="8_gee14"]
 [ext_resource type="PackedScene" uid="uid://xto3ulw6tktl" path="res://scenes/walking_npc.tscn" id="9_0tnpc"]
-[ext_resource type="AudioStream" uid="uid://blq4shjgy0wn5" path="res://assets/sounds/ambiance.mp3" id="11_dinhu"]
 [ext_resource type="AudioStream" uid="uid://yva6xm40vbp" path="res://assets/sounds/reward_1.wav" id="11_kvpfn"]
 [ext_resource type="AudioStream" uid="uid://oxuiqf6hnqxy" path="res://assets/sounds/engine_1.wav" id="12_dinhu"]
+[ext_resource type="AudioStream" uid="uid://pusqfcfyor33" path="res://assets/sounds/ambiance_2.wav" id="12_trtic"]
 [ext_resource type="AudioStream" uid="uid://cy6rkrkca7k0v" path="res://assets/sounds/horn_not_bugged.mp3" id="13_kvuet"]
 
 [sub_resource type="Animation" id="Animation_gee14"]
@@ -500,14 +500,15 @@ stream = ExtResource("11_kvpfn")
 volume_db = -5.0
 
 [node name="Ambiance" type="AudioStreamPlayer" parent="Audio" unique_id=473212670]
-stream = ExtResource("11_dinhu")
-volume_db = -20.0
+stream = ExtResource("12_trtic")
+volume_db = -10.0
 autoplay = true
 
 [node name="Engine" type="AudioStreamPlayer" parent="Audio" unique_id=1265485609]
 stream = ExtResource("12_dinhu")
-volume_db = -20.0
+volume_db = -30.0
 autoplay = true
 
 [node name="Klaxon" type="AudioStreamPlayer" parent="Audio" unique_id=1354655244]
 stream = ExtResource("13_kvuet")
+volume_db = -10.0
