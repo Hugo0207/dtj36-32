@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://0gsf7nw0dqri"]
 
-[ext_resource type="Texture2D" uid="uid://dgiv23ij5wwny" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="1_4xfga"]
-[ext_resource type="Texture2D" uid="uid://dtwmfya5pujp6" path="res://assets/Homemade/honk.png" id="2_gldc4"]
+[ext_resource type="Texture2D" uid="uid://dspgul60xoavl" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="1_4xfga"]
+[ext_resource type="Texture2D" uid="uid://cw2ham52tblp8" path="res://assets/Homemade/honk.png" id="2_gldc4"]
 [ext_resource type="PackedScene" uid="uid://bmf7s0nmkrhkp" path="res://scenes/one_way.tscn" id="2_paxxb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_paxxb"]
@@ -1994,6 +1994,24 @@ texture = ExtResource("1_4xfga")
 [sub_resource type="TileSet" id="TileSet_uj3h4"]
 sources/0 = SubResource("TileSetAtlasSource_0cso3")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvymk"]
+size = Vector2(719, 632)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nopys"]
+size = Vector2(619, 576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5g3sy"]
+size = Vector2(698, 767)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ob85"]
+size = Vector2(306, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rdlqv"]
+size = Vector2(412.625, 345.46484)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj3h4"]
+size = Vector2(157, 67)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ifnis"]
 size = Vector2(114, 163)
 
@@ -2404,6 +2422,38 @@ tile_set = SubResource("TileSet_274va")
 z_index = 11
 tile_map_data = PackedByteArray("AACf/2MAAAAPAAoAAACh/2MAAAAPAAoAAACX/2MAAAAPAAoAAACZ/2MAAAAPAAoAAACi/1UAAAAOAA8AAACi/1YAAAAOABAAAACi/1cAAAAOABEAAACe/1UAAAAOAA8AAACe/1YAAAAOABAAAACe/1cAAAAOABEAAACg/1kAAAAOAA8AAACg/1oAAAAOABAAAACg/1sAAAAOABEAAACi/10AAAAOAA8AAACi/14AAAAOABAAAACe/10AAAAOAA8AAACe/14AAAAOABAAAACe/18AAAAOABEAAACY/1UAAAAOAA8AAACY/1YAAAAOABAAAACY/1cAAAAOABEAAACY/1oAAAAOAA8AAACY/1sAAAAOABAAAACY/1wAAAAOABEAAACY/18AAAAOAA8AAACY/2AAAAAOABAAAACY/2EAAAAOABEAAACi/18AAAAOABEAAADR/10AAAAOAA8AAADR/14AAAAOABAAAADR/18AAAAOABEAAADR/2UAAAAOAA8AAADR/2YAAAAOABAAAADR/2cAAAAOABEAAADS/2sAAAAPAAoAAADT/2EAAAAOAA8AAADT/2IAAAAOABAAAADT/2MAAAAOABEAAADU/2sAAAAPAAoAAADV/10AAAAOAA8AAADV/14AAAAOABAAAADV/18AAAAOABEAAADV/2UAAAAOAA8AAADV/2YAAAAOABAAAADV/2cAAAAOABEAAADC/10AAAAOAA8AAADC/14AAAAOABAAAADC/18AAAAOABEAAADC/2UAAAAOAA8AAADC/2YAAAAOABAAAADC/2cAAAAOABEAAADD/2sAAAAPAAoAAADE/2EAAAAOAA8AAADE/2IAAAAOABAAAADE/2MAAAAOABEAAADF/2sAAAAPAAoAAADG/10AAAAOAA8AAADG/14AAAAOABAAAADG/18AAAAOABEAAADG/2UAAAAOAA8AAADG/2YAAAAOABAAAADG/2cAAAAOABEAAADT/1oAAAAOAA8AAADT/1sAAAAOABAAAADT/1wAAAAOABEAAADE/1oAAAAOAA8AAADE/1sAAAAOABAAAADE/1wAAAAOABEAAADL/1oAAAAOAA8AAADL/1sAAAAOABAAAADL/1wAAAAOABEAAADM/18AAAAOAA8AAADM/2AAAAAOABAAAADM/2EAAAAOABEAAADL/2QAAAAOAA8AAADL/2UAAAAOABAAAADL/2YAAAAOABEAAADM/2gAAAAOAA8AAADM/2kAAAAOABAAAADM/2oAAAAOABEAAAD8/7H/AAABAAkAAAD9/7H/AAADAAkAAADs/7D/AAABAAkAAADt/7D/AAACAAgAAADu/7D/AAACAAkAAADv/7D/AAADAAkAAADj/7X/AAABAAgAAADk/7X/AAABAAkAABA=")
 tile_set = SubResource("TileSet_uj3h4")
+
+[node name="GrassArea" type="Area2D" parent="." unique_id=1623111540]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrassArea" unique_id=1725868115]
+position = Vector2(-1270.5, 402)
+shape = SubResource("RectangleShape2D_jvymk")
+
+[node name="GrassArea2" type="Area2D" parent="." unique_id=1843349036]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrassArea2" unique_id=100237328]
+position = Vector2(-2730.5, 1633)
+shape = SubResource("RectangleShape2D_nopys")
+
+[node name="GrassArea3" type="Area2D" parent="." unique_id=985310095]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrassArea3" unique_id=1729188145]
+position = Vector2(207, 1454.5)
+shape = SubResource("RectangleShape2D_5g3sy")
+
+[node name="GrassArea4" type="Area2D" parent="." unique_id=783343109]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrassArea4" unique_id=1216064248]
+position = Vector2(-2664, -1152)
+shape = SubResource("RectangleShape2D_6ob85")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="GrassArea4" unique_id=1354158779]
+position = Vector2(-654.3125, -816.7324)
+shape = SubResource("RectangleShape2D_rdlqv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="GrassArea4" unique_id=23118603]
+position = Vector2(-432.5, 896.5)
+shape = SubResource("RectangleShape2D_uj3h4")
 
 [node name="OneWay" parent="." unique_id=1464440946 instance=ExtResource("2_paxxb")]
 
