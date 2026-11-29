@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ceyt42jlco2xc"]
 
-[ext_resource type="AudioStream" uid="uid://pusqfcfyor33" path="res://assets/sounds/ambiance_2.wav" id="1_eb4nk"]
+[ext_resource type="AudioStream" uid="uid://4m2e4xjwwu1w" path="res://assets/sounds/ambiance_2.mp3" id="1_eb4nk"]
 
 [node name="AmbianceMusic" type="Node2D" unique_id=1211835365]
 

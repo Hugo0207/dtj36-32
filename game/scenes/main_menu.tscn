@@ -1,190 +1,506 @@
 [gd_scene format=3 uid="uid://ddyetqyxkhfn8"]
 
-[ext_resource type="Texture2D" uid="uid://bsrarbeksb22y" path="res://assets/Homemade/background_game.PNG" id="1_ekxnf"]
-[ext_resource type="Script" uid="uid://bstpggrrpuv1t" path="res://scripts/main_menu.gd" id="1_rtw2f"]
-[ext_resource type="Texture2D" uid="uid://cw5unxsaabote" path="res://assets/Homemade/deliverygirl_left_idle-Sheet.png" id="2_bqqt6"]
-[ext_resource type="Texture2D" uid="uid://dq7w3syhxx4oo" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="3_bqqt6"]
-[ext_resource type="FontFile" uid="uid://csllmtiabhpco" path="res://assets/font/Quantico-Bold.ttf" id="4_wu84c"]
-[ext_resource type="Theme" uid="uid://bnkf2gtc1d2du" path="res://assets/Homemade/button.tres" id="5_8ln24"]
-[ext_resource type="AudioStream" uid="uid://orn78baoog3o" path="res://assets/sounds/switch_005.ogg" id="7_oa1go"]
+[ext_resource type="Script" uid="uid://d0rgq0w1i8op4" path="res://scripts/game.gd" id="1_rcqid"]
+[ext_resource type="PackedScene" uid="uid://0gsf7nw0dqri" path="res://scenes/map.tscn" id="2_1ajci"]
+[ext_resource type="PackedScene" uid="uid://casgcs7q8ujxx" path="res://scenes/player.tscn" id="3_7b55j"]
+[ext_resource type="PackedScene" uid="uid://c8j7ta2jcrhi0" path="res://scenes/camera.tscn" id="4_5pajh"]
+[ext_resource type="PackedScene" uid="uid://fgyt4ymdcl36" path="res://scenes/black_rect.tscn" id="5_j7ex8"]
+[ext_resource type="PackedScene" uid="uid://p7ush3o8u1rg" path="res://scenes/in_game_ui.tscn" id="6_a8gd2"]
+[ext_resource type="PackedScene" uid="uid://b2fmxodhlcdul" path="res://scenes/objective.tscn" id="7_hstxw"]
+[ext_resource type="Script" uid="uid://cf0d2i7yd3kp8" path="res://scripts/catch_animation.gd" id="8_8egab"]
+[ext_resource type="PackedScene" uid="uid://cbxnales4ywyv" path="res://scenes/car.tscn" id="9_gw5y6"]
+[ext_resource type="PackedScene" uid="uid://xto3ulw6tktl" path="res://scenes/walking_npc.tscn" id="10_svtp6"]
+[ext_resource type="AudioStream" uid="uid://yva6xm40vbp" path="res://assets/sounds/reward_1.wav" id="11_1dfpl"]
+[ext_resource type="AudioStream" uid="uid://do26hpd4iksmg" path="res://assets/sounds/engine_1.mp3" id="12_qywvv"]
+[ext_resource type="AudioStream" uid="uid://cy6rkrkca7k0v" path="res://assets/sounds/horn_not_bugged.mp3" id="13_3wgol"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wu84c"]
-atlas = ExtResource("2_bqqt6")
-region = Rect2(0, 0, 32, 32)
+[sub_resource type="Animation" id="Animation_gee14"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera/BlackRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera:zoom")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 2)]
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ln24"]
-atlas = ExtResource("2_bqqt6")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_q5p1p"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wu84c")
+[sub_resource type="Animation" id="Animation_p57ef"]
+resource_name = "caught"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera/BlackRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CatchAnimation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.01, 1, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"pause_game"
 }, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8ln24")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 6.0
+"args": [],
+"method": &"reset_camera_offset"
+}, {
+"args": [],
+"method": &"reset_player_speed"
+}, {
+"args": [],
+"method": &"show_text"
+}, {
+"args": [],
+"method": &"show_game_over"
 }]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera:zoom")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 2), Vector2(10, 10), Vector2(10, 10)]
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rtw2f"]
-atlas = ExtResource("3_bqqt6")
-region = Rect2(384, 0, 16, 16)
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u5sy4"]
+_data = {
+&"RESET": SubResource("Animation_gee14"),
+&"caught": SubResource("Animation_p57ef")
+}
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_oa1go"]
-atlas = ExtResource("3_bqqt6")
-region = Rect2(384, 16, 16, 16)
+[node name="Game" type="Node2D" unique_id=2046578871]
+script = ExtResource("1_rcqid")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tbmy8"]
-atlas = ExtResource("3_bqqt6")
-region = Rect2(384, 32, 16, 16)
+[node name="Map" parent="." unique_id=791129302 instance=ExtResource("2_1ajci")]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_y1xys"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rtw2f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oa1go")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tbmy8")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 3.0
-}]
+[node name="Map2" parent="." unique_id=38126556 instance=ExtResource("2_1ajci")]
 
-[node name="MainMenu" type="Control" unique_id=210766157]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_rtw2f")
+[node name="Player" parent="." unique_id=30217294 instance=ExtResource("3_7b55j")]
+position = Vector2(-711, 907)
+rotation = -1.5707964
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=992978689]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -17.0
-offset_top = -122.0
-offset_right = 138.0
-offset_bottom = 14.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_ekxnf")
+[node name="Camera" parent="." unique_id=1232356196 node_paths=PackedStringArray("target") instance=ExtResource("4_5pajh")]
+process_mode = 3
+position = Vector2(52, 55)
+zoom = Vector2(2, 2)
+limit_left = -2831
+limit_top = -1190
+limit_right = 387
+limit_bottom = 1858
+target = NodePath("../Player")
+look_ahead = 100.0
+look_speed = 2.5
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=296050518]
-position = Vector2(1004.00006, 450)
-scale = Vector2(7, 7)
-sprite_frames = SubResource("SpriteFrames_q5p1p")
-autoplay = "default"
-frame_progress = 0.36199397
+[node name="BlackRect" parent="Camera" unique_id=734568198 instance=ExtResource("5_j7ex8")]
+z_index = 2
+position = Vector2(-579, -425.00003)
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1680928890]
-position = Vector2(523, 280)
-scale = Vector2(7.5, 9)
-sprite_frames = SubResource("SpriteFrames_y1xys")
-autoplay = "default"
-frame_progress = 0.35845408
+[node name="UI" type="CanvasLayer" parent="." unique_id=1711606425]
 
-[node name="TitleContainer" type="VBoxContainer" parent="." unique_id=642983411]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.075
-anchor_top = 0.25
-anchor_right = 0.4
-anchor_bottom = 0.75
-theme_override_constants/separation = 12
+[node name="InGameUi" parent="UI" unique_id=571833889 instance=ExtResource("6_a8gd2")]
 
-[node name="TitleLabel" type="Label" parent="TitleContainer" unique_id=1635322209]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 7
-theme_override_constants/shadow_offset_y = 7
-theme_override_constants/outline_size = 15
-theme_override_fonts/font = ExtResource("4_wu84c")
-theme_override_font_sizes/font_size = 60
-text = "TEMP TITLE"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="ObjectivesFolder" type="Node" parent="." unique_id=653173474]
 
-[node name="ButtonStart" type="Button" parent="TitleContainer" unique_id=268697369]
-layout_mode = 2
-size_flags_vertical = 4
-theme = ExtResource("5_8ln24")
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_wu84c")
-theme_override_font_sizes/font_size = 42
-text = "PLAY"
+[node name="Objective" parent="ObjectivesFolder" unique_id=633430850 instance=ExtResource("7_hstxw")]
+position = Vector2(-1504, 194)
+outline_width = 1.0
+levels = Array[int]([1])
 
-[node name="ButtonHowToPlay" type="Button" parent="TitleContainer" unique_id=1075193703]
-layout_mode = 2
-theme = ExtResource("5_8ln24")
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_wu84c")
-theme_override_font_sizes/font_size = 42
-text = "HOW TO PLAY"
+[node name="Objective2" parent="ObjectivesFolder" unique_id=1735191056 instance=ExtResource("7_hstxw")]
+position = Vector2(-206, 1739)
+outline_width = 1.0
+levels = Array[int]([1, 2])
 
-[node name="ButtonSfx" type="AudioStreamPlayer2D" parent="." unique_id=222451271]
-stream = ExtResource("7_oa1go")
+[node name="Objective9" parent="ObjectivesFolder" unique_id=1669898757 instance=ExtResource("7_hstxw")]
+position = Vector2(-2506, 612)
+outline_width = 1.0
+levels = Array[int]([1, 2])
 
-[node name="HelpScene" type="Control" parent="." unique_id=1448157722]
-visible = false
-layout_mode = 1
-anchor_left = 0.075
-anchor_top = 0.25
-anchor_right = 0.4
-anchor_bottom = 0.75
+[node name="Objective11" parent="ObjectivesFolder" unique_id=1162017080 instance=ExtResource("7_hstxw")]
+position = Vector2(48, -605)
+outline_width = 1.0
+levels = Array[int]([2])
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HelpScene" unique_id=386781415]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Objective12" parent="ObjectivesFolder" unique_id=1256752975 instance=ExtResource("7_hstxw")]
+position = Vector2(-431, 321)
+outline_width = 1.0
+levels = Array[int]([2])
 
-[node name="HowToPlayLabel" type="Label" parent="HelpScene/VBoxContainer" unique_id=16636762]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 7
-theme_override_constants/shadow_offset_y = 7
-theme_override_constants/outline_size = 15
-theme_override_fonts/font = ExtResource("4_wu84c")
-theme_override_font_sizes/font_size = 50
-text = "HOW TO PLAY"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Objective10" parent="ObjectivesFolder" unique_id=1878116251 instance=ExtResource("7_hstxw")]
+position = Vector2(-2462, -1165)
+outline_width = 1.0
+levels = Array[int]([1, 2])
 
-[node name="MoveLabel" type="Label" parent="HelpScene/VBoxContainer" unique_id=1950532223]
-layout_mode = 2
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_wu84c")
-theme_override_font_sizes/font_size = 42
-text = "ACCELERATE: W
-BRAKE: S
-TURN: O/P
-HONK: K"
+[node name="Objective4" parent="ObjectivesFolder" unique_id=1038586233 instance=ExtResource("7_hstxw")]
+position = Vector2(-1329, -1149)
+outline_width = 1.0
+levels = Array[int]([0])
 
-[node name="ButtonBack" type="Button" parent="HelpScene/VBoxContainer" unique_id=883426916]
-layout_mode = 2
-size_flags_vertical = 4
-theme = ExtResource("5_8ln24")
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_wu84c")
-theme_override_font_sizes/font_size = 42
-text = "BACK"
+[node name="Objective5" parent="ObjectivesFolder" unique_id=834431679 instance=ExtResource("7_hstxw")]
+position = Vector2(-1955, 1754)
+outline_width = 1.0
+levels = Array[int]([0])
 
-[connection signal="pressed" from="TitleContainer/ButtonStart" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="TitleContainer/ButtonHowToPlay" to="." method="_on_how_to_play_button_pressed"]
-[connection signal="pressed" from="HelpScene/VBoxContainer/ButtonBack" to="." method="_on_back_button_pressed"]
+[node name="Objective7" parent="ObjectivesFolder" unique_id=1721770668 instance=ExtResource("7_hstxw")]
+position = Vector2(-659, -351)
+outline_width = 1.0
+levels = Array[int]([0])
+
+[node name="Objective8" parent="ObjectivesFolder" unique_id=1814691726 instance=ExtResource("7_hstxw")]
+position = Vector2(203, 973)
+outline_width = 1.0
+levels = Array[int]([0, 1])
+
+[node name="Objective6" parent="ObjectivesFolder" unique_id=1013668787 instance=ExtResource("7_hstxw")]
+position = Vector2(-2238, -74)
+outline_width = 1.0
+levels = Array[int]([0, 1])
+
+[node name="Objective3" parent="ObjectivesFolder" unique_id=306389009 instance=ExtResource("7_hstxw")]
+position = Vector2(-1205, 1015)
+outline_width = 1.0
+levels = Array[int]([0, 1])
+
+[node name="CatchAnimation" type="AnimationPlayer" parent="." unique_id=715532000 node_paths=PackedStringArray("camera", "player", "in_game_ui")]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_u5sy4")
+script = ExtResource("8_8egab")
+camera = NodePath("../Camera")
+player = NodePath("../Player")
+in_game_ui = NodePath("../UI/InGameUi")
+
+[node name="CarFolder" type="Node" parent="." unique_id=1473535390]
+
+[node name="Car" parent="CarFolder" unique_id=1812880514 instance=ExtResource("9_gw5y6")]
+position = Vector2(-1741, 947)
+end = Vector2(-411, 947)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car13" parent="CarFolder" unique_id=1851292650 instance=ExtResource("9_gw5y6")]
+position = Vector2(-1977, 1781)
+end = Vector2(-1979, 1172)
+speed = 175.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car19" parent="CarFolder" unique_id=1572917450 instance=ExtResource("9_gw5y6")]
+position = Vector2(-1173, 1445)
+end = Vector2(-1942, 1444)
+speed = 175.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car14" parent="CarFolder" unique_id=1736366694 instance=ExtResource("9_gw5y6")]
+position = Vector2(168, 1113)
+end = Vector2(-552, 1120)
+speed = 175.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car15" parent="CarFolder" unique_id=1309258508 instance=ExtResource("9_gw5y6")]
+position = Vector2(-590, 992)
+end = Vector2(-590, 1668)
+speed = 150.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car16" parent="CarFolder" unique_id=38258594 instance=ExtResource("9_gw5y6")]
+position = Vector2(-1101, 1828)
+end = Vector2(-1099, 994)
+speed = 200.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car6" parent="CarFolder" unique_id=351180272 instance=ExtResource("9_gw5y6")]
+position = Vector2(-800, 430)
+end = Vector2(-226, 426)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car7" parent="CarFolder" unique_id=1528360516 instance=ExtResource("9_gw5y6")]
+position = Vector2(220, 734)
+end = Vector2(-375, 736)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car2" parent="CarFolder" unique_id=458498358 instance=ExtResource("9_gw5y6")]
+position = Vector2(-1126, -371)
+end = Vector2(-1130, 81)
+speed = 75.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car8" parent="CarFolder" unique_id=1303534320 instance=ExtResource("9_gw5y6")]
+position = Vector2(-2804, -770)
+end = Vector2(-982, -774)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car5" parent="CarFolder" unique_id=1711812351 instance=ExtResource("9_gw5y6")]
+position = Vector2(295, 1043)
+end = Vector2(293, -175)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car3" parent="CarFolder" unique_id=1741211786 instance=ExtResource("9_gw5y6")]
+position = Vector2(-938, -491)
+end = Vector2(-941, -1119)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car18" parent="CarFolder" unique_id=1146471054 instance=ExtResource("9_gw5y6")]
+position = Vector2(128, -446)
+end = Vector2(132, -217)
+speed = 100.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car11" parent="CarFolder" unique_id=370527576 instance=ExtResource("9_gw5y6")]
+position = Vector2(-906, -944)
+end = Vector2(176, -949)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car12" parent="CarFolder" unique_id=2105397695 instance=ExtResource("9_gw5y6")]
+position = Vector2(-2445, -813)
+end = Vector2(-2441, -1122)
+speed = 150.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car9" parent="CarFolder" unique_id=142664057 instance=ExtResource("9_gw5y6")]
+position = Vector2(-378, -867)
+end = Vector2(-378, -484)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car10" parent="CarFolder" unique_id=1902511482 instance=ExtResource("9_gw5y6")]
+position = Vector2(112, -862)
+end = Vector2(123, -543)
+speed = 100.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car4" parent="CarFolder" unique_id=533794171 instance=ExtResource("9_gw5y6")]
+position = Vector2(-2195, 162)
+end = Vector2(254, 124)
+speed = 250.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="Car17" parent="CarFolder" unique_id=256439803 instance=ExtResource("9_gw5y6")]
+position = Vector2(-2471, 1192)
+end = Vector2(-2467, -25)
+speed = 225.0
+tolerance = 10.0
+model_nb = 3
+
+[node name="WalkNPCFolder" type="Node" parent="." unique_id=751355541]
+
+[node name="WalkingNPC" parent="WalkNPCFolder" unique_id=1280066764 instance=ExtResource("10_svtp6")]
+position = Vector2(-810, 510)
+end = Vector2(-810, 830)
+speed = 10.0
+tolerance = 10.0
+
+[node name="WalkingNPC2" parent="WalkNPCFolder" unique_id=1809409266 instance=ExtResource("10_svtp6")]
+position = Vector2(-120, 834)
+end = Vector2(-350, 835)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC17" parent="WalkNPCFolder" unique_id=1552347453 instance=ExtResource("10_svtp6")]
+position = Vector2(-275, 205)
+end = Vector2(-758, 197)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC18" parent="WalkNPCFolder" unique_id=2060631894 instance=ExtResource("10_svtp6")]
+position = Vector2(-76, -103)
+end = Vector2(29, -100)
+speed = 20.0
+tolerance = 10.0
+
+[node name="WalkingNPC3" parent="WalkNPCFolder" unique_id=823063325 instance=ExtResource("10_svtp6")]
+position = Vector2(-922, 869)
+end = Vector2(-1665, 871)
+speed = 70.0
+tolerance = 10.0
+
+[node name="WalkingNPC13" parent="WalkNPCFolder" unique_id=403485403 instance=ExtResource("10_svtp6")]
+position = Vector2(-1060, 1428)
+end = Vector2(-1062, 982)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC14" parent="WalkNPCFolder" unique_id=1196520054 instance=ExtResource("10_svtp6")]
+position = Vector2(-664, 1479)
+end = Vector2(-1028, 1477)
+speed = 50.0
+tolerance = 10.0
+
+[node name="WalkingNPC15" parent="WalkNPCFolder" unique_id=1427461129 instance=ExtResource("10_svtp6")]
+position = Vector2(-305, 1640)
+end = Vector2(-507, 1641)
+speed = 60.0
+tolerance = 10.0
+
+[node name="WalkingNPC7" parent="WalkNPCFolder" unique_id=704359117 instance=ExtResource("10_svtp6")]
+position = Vector2(-1015, 703)
+end = Vector2(-1191, 728)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC10" parent="WalkNPCFolder" unique_id=60540432 instance=ExtResource("10_svtp6")]
+position = Vector2(-1486, 795)
+end = Vector2(-1472, 693)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC11" parent="WalkNPCFolder" unique_id=1767761207 instance=ExtResource("10_svtp6")]
+position = Vector2(-1790, 558)
+end = Vector2(-2379, 557)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC12" parent="WalkNPCFolder" unique_id=800730558 instance=ExtResource("10_svtp6")]
+position = Vector2(-1771, 86)
+end = Vector2(-2085, 86)
+speed = 50.0
+tolerance = 10.0
+
+[node name="WalkingNPC16" parent="WalkNPCFolder" unique_id=111326819 instance=ExtResource("10_svtp6")]
+position = Vector2(-1783, -425)
+end = Vector2(-2099, -420)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC20" parent="WalkNPCFolder" unique_id=1573498015 instance=ExtResource("10_svtp6")]
+position = Vector2(-1971, -805)
+end = Vector2(-2173, -807)
+speed = 60.0
+tolerance = 10.0
+
+[node name="WalkingNPC21" parent="WalkNPCFolder" unique_id=2125307141 instance=ExtResource("10_svtp6")]
+position = Vector2(-1192, -807)
+end = Vector2(-1430, -810)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC22" parent="WalkNPCFolder" unique_id=889520841 instance=ExtResource("10_svtp6")]
+position = Vector2(-715, -700)
+end = Vector2(-715, -640)
+speed = 50.0
+tolerance = 2.0
+
+[node name="WalkingNPC23" parent="WalkNPCFolder" unique_id=1299232049 instance=ExtResource("10_svtp6")]
+position = Vector2(-655, -700)
+end = Vector2(-715, -700)
+speed = 50.0
+tolerance = 2.0
+
+[node name="WalkingNPC24" parent="WalkNPCFolder" unique_id=904058412 instance=ExtResource("10_svtp6")]
+position = Vector2(-715, -640)
+end = Vector2(-655, -640)
+speed = 50.0
+tolerance = 2.0
+
+[node name="WalkingNPC25" parent="WalkNPCFolder" unique_id=2100632800 instance=ExtResource("10_svtp6")]
+position = Vector2(-655, -640)
+end = Vector2(-655, -700)
+speed = 50.0
+tolerance = 2.0
+
+[node name="WalkingNPC19" parent="WalkNPCFolder" unique_id=226888981 instance=ExtResource("10_svtp6")]
+position = Vector2(-1782, -401)
+end = Vector2(-2081, -402)
+speed = 40.0
+tolerance = 10.0
+
+[node name="WalkingNPC8" parent="WalkNPCFolder" unique_id=406756015 instance=ExtResource("10_svtp6")]
+position = Vector2(-1472, 445)
+end = Vector2(-1477, 313)
+speed = 30.0
+tolerance = 10.0
+
+[node name="WalkingNPC9" parent="WalkNPCFolder" unique_id=756665040 instance=ExtResource("10_svtp6")]
+position = Vector2(-1049, 383)
+end = Vector2(-1142, 367)
+speed = 10.0
+tolerance = 10.0
+
+[node name="WalkingNPC4" parent="WalkNPCFolder" unique_id=846352269 instance=ExtResource("10_svtp6")]
+position = Vector2(-520, 505)
+end = Vector2(-801, 505)
+speed = 70.0
+tolerance = 10.0
+
+[node name="WalkingNPC5" parent="WalkNPCFolder" unique_id=48031245 instance=ExtResource("10_svtp6")]
+position = Vector2(-152, 465)
+end = Vector2(-148, 203)
+speed = 70.0
+tolerance = 10.0
+
+[node name="WalkingNPC6" parent="WalkNPCFolder" unique_id=383206219 instance=ExtResource("10_svtp6")]
+position = Vector2(-623, 76)
+end = Vector2(-1088, 77)
+speed = 50.0
+tolerance = 10.0
+
+[node name="Audio" type="Node2D" parent="." unique_id=1841649119]
+
+[node name="Reward" type="AudioStreamPlayer" parent="Audio" unique_id=1582096530]
+stream = ExtResource("11_1dfpl")
+volume_db = -5.0
+
+[node name="Engine" type="AudioStreamPlayer" parent="Audio" unique_id=1265485609]
+stream = ExtResource("12_qywvv")
+volume_db = -30.0
+autoplay = true
+parameters/looping = true
+
+[node name="Klaxon" type="AudioStreamPlayer" parent="Audio" unique_id=1354655244]
+stream = ExtResource("13_3wgol")
+volume_db = -10.0
