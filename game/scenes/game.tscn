@@ -101,7 +101,6 @@ _data = {
 [node name="Map2" parent="." unique_id=38126556 instance=ExtResource("2_yqjtg")]
 
 [node name="Player" parent="." unique_id=30217294 instance=ExtResource("1_uwrxv")]
-z_index = 10
 position = Vector2(-706, 911)
 rotation = -1.5707964
 
@@ -109,6 +108,10 @@ rotation = -1.5707964
 process_mode = 3
 position = Vector2(52, 55)
 zoom = Vector2(2, 2)
+limit_left = -2831
+limit_top = -1190
+limit_right = 387
+limit_bottom = 1858
 target = NodePath("../Player")
 look_ahead = 100.0
 look_speed = 2.5
