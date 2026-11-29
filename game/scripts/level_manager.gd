@@ -36,7 +36,7 @@ func find_possible_objectives() -> Array[Objective]:
 	var objectives: Array[Objective] = []
 	var root := get_tree().current_scene
 	for node in root.find_children("*", "Node2D", true, false):
-		if node is Objective and node.levels.has(level_data.level):
+		if node is Objective:
 			objectives.append(node)
 	return objectives
 
