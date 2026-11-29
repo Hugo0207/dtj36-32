@@ -1,6 +1,6 @@
 extends Area2D
 
-const DIRECTION: Vector2 = Vector2(0,-1)
+@export var DIRECTION: Vector2 = Vector2(0,-1)
 const ANGLE: float = deg_to_rad(45)
 const COS_ANGLE: float = cos(ANGLE)
 
