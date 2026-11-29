@@ -14,9 +14,9 @@ signal klaxon
 signal lean_left
 
 const LAW_TEXTS := {
-		Law.HARD_WORK: "Be late for a pizza delivery. This is a crime.",
-		Law.ONE_WAY: "Take a one way street the wrong way. This is a crime.",
-		Law.KLAXON: "Use the Honk. This is a crime.",
+		Law.HARD_WORK: "Be late for a pizza delivery.",
+		Law.ONE_WAY: "Take a one way street the wrong way.",
+		Law.KLAXON: "Honking.",
 		Law.LEAN_LEFT: "Leaning to the left."
 }
 

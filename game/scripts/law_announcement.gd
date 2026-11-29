@@ -18,7 +18,7 @@ func _on_level_started(level_data: LevelData) -> void:
 	for law in level_data.laws:
 		lines_names.append(Globals.LAW_NAMES[law] + ":")
 		lines_texts.append(" " + Globals.LAW_TEXTS[law])
-	law_names.text = "\n".join(lines_names)
+	law_names.text = "\n".join(lines_names).to_upper()
 	law_texts.text = "\n".join(lines_texts)
 		
 	visible = true
