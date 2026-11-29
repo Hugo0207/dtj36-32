@@ -16,7 +16,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
-	if not is_instance_valid(target):
+	if not is_instance_valid(target) or get_tree().paused:
 		return
 	global_position = target.global_position
 	var dir := Vector2.ZERO

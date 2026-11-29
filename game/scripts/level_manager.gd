@@ -69,7 +69,6 @@ func _on_objective_timer_timeout() -> void:
 func _on_player_caught(law: Globals.Law) -> void:
 	print("Player caught by law: ", Globals.get_law_name(law))
 	tries_left -= 1
-	get_tree().paused = true
 	
 	if tries_left == 0:
 		print("Game over")
