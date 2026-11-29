@@ -64,7 +64,7 @@ func _on_objective_completed() -> void:
 	current.set_active(true)
 
 func _on_objective_timer_timeout() -> void:
-	Globals.game_over.emit(Globals.HARD_WORK)
+	Globals.game_over.emit(Globals.Law.HARD_WORK)
 
 func _on_player_caught(law: Globals.Law) -> void:
 	print("Player caught by law: ", Globals.get_law_name(law))
