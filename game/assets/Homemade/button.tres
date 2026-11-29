@@ -979,7 +979,7 @@ region_rect = Rect2(0, 188.13832, 190.14203, 48.50493)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lv8cx"]
 texture = ExtResource("1_b5e1h")
-region_rect = Rect2(0, 142.42195, 189.93839, 46.4142)
+region_rect = Rect2(0, 143.32796, 189.93839, 45.508194)
 
 [resource]
 Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)

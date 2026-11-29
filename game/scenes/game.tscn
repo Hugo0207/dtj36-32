@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dlgmtcau57j4d"]
 
+[ext_resource type="Script" uid="uid://d0rgq0w1i8op4" path="res://scripts/game.gd" id="1_trtic"]
 [ext_resource type="PackedScene" uid="uid://casgcs7q8ujxx" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://0gsf7nw0dqri" path="res://scenes/map.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://c8j7ta2jcrhi0" path="res://scenes/camera.tscn" id="3_lnu2h"]
@@ -105,6 +106,7 @@ _data = {
 }
 
 [node name="Game" type="Node2D" unique_id=2046578871]
+script = ExtResource("1_trtic")
 
 [node name="Map" parent="." unique_id=791129302 instance=ExtResource("2_yqjtg")]
 

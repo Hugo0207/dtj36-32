@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://p7ush3o8u1rg"]
 
 [ext_resource type="Script" uid="uid://chm87umhonabe" path="res://scripts/in_game_ui.gd" id="1_kplmn"]
+[ext_resource type="FontFile" uid="uid://csllmtiabhpco" path="res://assets/font/Quantico-Bold.ttf" id="2_a45jx"]
 [ext_resource type="PackedScene" uid="uid://blvvo3dpxl0o3" path="res://scenes/arrow_anchor.tscn" id="2_fnge6"]
 
 [node name="InGameUi" type="Control" unique_id=571833889]
@@ -16,11 +17,17 @@ script = ExtResource("1_kplmn")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.45
-anchor_right = 0.55200005
-anchor_bottom = 0.065000005
-offset_right = 0.095947266
-offset_bottom = -0.12000275
-theme_override_font_sizes/font_size = 32
+anchor_right = 0.559
+anchor_bottom = 0.094000004
+offset_right = -7.9680176
+offset_bottom = -18.912003
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("2_a45jx")
+theme_override_font_sizes/font_size = 42
 text = "01:30"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -46,6 +53,7 @@ offset_right = 5.0
 offset_bottom = -194.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_a45jx")
 theme_override_font_sizes/normal_font_size = 56
 text = "You have been arrested"
 horizontal_alignment = 1
@@ -62,6 +70,7 @@ offset_right = 5.0
 offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_fonts/normal_font = ExtResource("2_a45jx")
 theme_override_font_sizes/normal_font_size = 56
 text = "Stop trepassing the law right now or you will be treated as the criminal you are"
 horizontal_alignment = 1
