@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://p7ush3o8u1rg"]
 
 [ext_resource type="Script" uid="uid://chm87umhonabe" path="res://scripts/in_game_ui.gd" id="1_kplmn"]
+[ext_resource type="PackedScene" uid="uid://blvvo3dpxl0o3" path="res://scenes/arrow_anchor.tscn" id="2_fnge6"]
 
 [node name="InGameUi" type="Control" unique_id=571833889]
 layout_mode = 3
@@ -64,3 +65,9 @@ grow_vertical = 0
 theme_override_font_sizes/normal_font_size = 56
 text = "Stop trepassing the law right now or you will be treated as the criminal you are"
 horizontal_alignment = 1
+
+[node name="ArrowAnchor" parent="." unique_id=578405993 instance=ExtResource("2_fnge6")]
+layout_mode = 0
+edge_gap = 10.0
+orbit = 400.0
+rot_speed = 5.0
