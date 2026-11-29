@@ -340,9 +340,9 @@ model_nb = 3
 [node name="WalkNPCFolder" type="Node" parent="." unique_id=751355541]
 
 [node name="WalkingNPC" parent="WalkNPCFolder" unique_id=1280066764 instance=ExtResource("9_0tnpc")]
-position = Vector2(-493, 870)
-end = Vector2(-779, 871)
-speed = 60.0
+position = Vector2(-810, 510)
+end = Vector2(-810, 830)
+speed = 10.0
 tolerance = 10.0
 
 [node name="WalkingNPC2" parent="WalkNPCFolder" unique_id=1809409266 instance=ExtResource("9_0tnpc")]
