@@ -85,12 +85,14 @@ texture = ExtResource("1_ekxnf")
 position = Vector2(1004.00006, 450)
 scale = Vector2(7, 7)
 sprite_frames = SubResource("SpriteFrames_q5p1p")
+autoplay = "default"
 frame_progress = 0.36199397
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1680928890]
 position = Vector2(523, 280)
 scale = Vector2(7.5, 9)
 sprite_frames = SubResource("SpriteFrames_y1xys")
+autoplay = "default"
 frame_progress = 0.35845408
 
 [node name="TitleContainer" type="VBoxContainer" parent="." unique_id=642983411]

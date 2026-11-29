@@ -1,6 +1,7 @@
 extends Node
 
 signal timer_update(int)
+signal objective_update()
 
 @onready var timer: Timer = $ObjectiveTimer
 
@@ -22,6 +23,7 @@ func start_level(in_level_data: LevelData, in_teleport_player: bool) -> void:
 	todo_list.clear()
 	pick_objectives(find_possible_objectives())
 	Globals.level_started.emit(level_data)
+	objective_update.emit()
 	timer.start(level_data.time_to_complete)
 
 func find_possible_objectives() -> Array[Objective]:
@@ -56,8 +58,8 @@ func _process(delta: float) -> void:
 	timer_update.emit(ceili(timer.time_left))
 	
 func _on_objective_completed() -> void:
-	
 	todo_list.remove_at(0)
+	objective_update.emit()
 	if todo_list.is_empty():
 		Globals.level_completed.emit()
 		return

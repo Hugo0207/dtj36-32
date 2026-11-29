@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://chm87umhonabe" path="res://scripts/in_game_ui.gd" id="1_kplmn"]
 [ext_resource type="FontFile" uid="uid://csllmtiabhpco" path="res://assets/font/Quantico-Bold.ttf" id="2_a45jx"]
 [ext_resource type="PackedScene" uid="uid://blvvo3dpxl0o3" path="res://scenes/arrow_anchor.tscn" id="2_fnge6"]
+[ext_resource type="Texture2D" uid="uid://ddd3mgwg8gb7x" path="res://assets/Homemade/logo_pizza.png" id="4_fqvwy"]
 
 [node name="InGameUi" type="Control" unique_id=571833889]
 layout_mode = 3
@@ -12,6 +13,39 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kplmn")
+
+[node name="ObjectiveLabel" type="Label" parent="." unique_id=1796505897]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.439
+anchor_top = 0.85600007
+anchor_right = 0.503
+anchor_bottom = 0.95100003
+offset_left = 0.27197266
+offset_top = 0.31195068
+offset_right = -0.4560547
+offset_bottom = -0.24804688
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("2_a45jx")
+theme_override_font_sizes/font_size = 42
+text = "0/2"
+
+[node name="Pizza" type="TextureRect" parent="." unique_id=1844911715]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.517
+anchor_top = 0.85200006
+anchor_right = 0.57100004
+anchor_bottom = 0.95300007
+offset_left = 0.4159546
+offset_top = -0.0960083
+offset_right = 0.41601563
+offset_bottom = 1.1119385
+texture = ExtResource("4_fqvwy")
 
 [node name="TimerLabel" type="Label" parent="." unique_id=79844757]
 layout_mode = 1
