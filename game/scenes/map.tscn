@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://0gsf7nw0dqri"]
 
-[ext_resource type="Texture2D" uid="uid://dspgul60xoavl" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="1_4xfga"]
+[ext_resource type="Texture2D" uid="uid://dgiv23ij5wwny" path="res://assets/UrbanPack/Tilemap/tilemap_packed.png" id="1_4xfga"]
 [ext_resource type="PackedScene" uid="uid://bmf7s0nmkrhkp" path="res://scenes/one_way.tscn" id="2_paxxb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_paxxb"]

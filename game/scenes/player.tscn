@@ -93,9 +93,11 @@ radius = 8.0
 
 [node name="Player" type="CharacterBody2D" unique_id=30217294]
 z_index = 3
+collision_layer = 3
 script = ExtResource("1_g2els")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=65364659]
+collision_layer = 3
 
 [node name="HitShape" type="CollisionShape2D" parent="HitBox" unique_id=1325971064]
 position = Vector2(0, 1)

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://evley8dgsfsn" path="res://scripts/one_way.gd" id="1_oikbb"]
 
 [node name="OneWay" type="Area2D" unique_id=1464440946]
+collision_mask = 2
 script = ExtResource("1_oikbb")
 
 [node name="Cooldown" type="Timer" parent="." unique_id=500268888]
